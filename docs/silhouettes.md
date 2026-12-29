@@ -125,3 +125,9 @@ If two walls hide the same arm, that arm is drawn twice in the same solid color,
 These snippets are shortened. The full version is in [`oclusion.ts`](../src/vista/oclusion.ts), and the grid is in [`indice-oclusion.ts`](../src/vista/indice-oclusion.ts). The code uses Spanish names: `silueta` is silhouette, `mascara` is mask and `techo` is top. It is MIT, so you can take it.
 
 If you solve this in another way, [open an issue](https://github.com/QuirogaAcad/motor-ISO/issues) and tell me about it.
+
+## More guides
+
+- [Rounded floor edges with 16 tiles](rounded-floors.md)
+- [Draw order in an isometric game](draw-order.md)
+- [Day and night for pixel art](day-and-night.md)

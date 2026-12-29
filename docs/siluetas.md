@@ -125,3 +125,9 @@ Si dos paredes tapan el mismo brazo, ese brazo se dibuja dos veces con el mismo 
 Estos fragmentos están resumidos. La versión completa está en [`oclusion.ts`](../src/vista/oclusion.ts) y la grilla en [`indice-oclusion.ts`](../src/vista/indice-oclusion.ts). Es MIT, así que lo podés usar.
 
 Si lo resolvés de otra manera, [abrí un issue](https://github.com/QuirogaAcad/motor-ISO/issues) y contame.
+
+## Más guías
+
+- [Bordes redondeados con 16 baldosas](bordes-redondeados.md)
+- [El orden de dibujo en un juego isométrico](orden-de-dibujo.md)
+- [Día y noche para pixel art](dia-y-noche.md)

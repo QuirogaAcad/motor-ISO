@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/capturas/letrero.gif" width="100%" alt="El nombre motor-ISO se construye bloque por bloque mientras los dummies corren alrededor"></p>
 
-<h1 align="center">motor-ISO</h1>
+<h1 align="center"><img src="public/icono.png" width="40" alt=""> motor-ISO</h1>
 
 <p align="center">
   <b>Hacé juegos isométricos que corren en el navegador.</b><br>
@@ -86,6 +86,15 @@ Hace falta Node 22 o más nuevo. Para arrancar tu propio juego, usá el botón *
 - **Mapas grandes:** sólo se prepara lo que está cerca de la cámara.
 - **Terreno editable:** se ponen y se sacan bloques mientras se juega.
 - **Día y noche:** las lámparas prenden de a una cuando oscurece.
+
+## Guías
+
+Cómo resuelve el motor algunos problemas comunes, paso a paso y con código para copiar.
+
+- [Bordes redondeados con 16 baldosas](docs/bordes-redondeados.md)
+- [El orden de dibujo en un juego isométrico](docs/orden-de-dibujo.md)
+- [Cómo mostrar a un personaje detrás de una pared](docs/siluetas.md)
+- [Día y noche para pixel art](docs/dia-y-noche.md)
 
 ## Controles
 

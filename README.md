@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/capturas/letrero.gif" width="100%" alt="The name motor-ISO is built block by block while dummies run around it"></p>
 
-<h1 align="center">motor-ISO</h1>
+<h1 align="center"><img src="public/icono.png" width="40" alt=""> motor-ISO</h1>
 
 <p align="center">
   <b>Make isometric games that run in the browser.</b><br>
@@ -79,6 +79,15 @@ You need Node 22 or newer. To start your own game, use the **Use this template**
 - **Day and night**, with lamps that turn on one by one
 - **Keyboard, mouse, gamepad and touch**
 - **Sharp pixels** on any screen, and large maps that stay light
+
+## Guides
+
+How the engine solves some common problems, step by step and with code you can copy.
+
+- [Rounded floor edges with 16 tiles](docs/rounded-floors.md)
+- [Draw order in an isometric game](docs/draw-order.md)
+- [How to show a character behind a wall](docs/silhouettes.md)
+- [Day and night for pixel art](docs/day-and-night.md)
 
 ## Controls
 
