@@ -1,5 +1,7 @@
 # Formato de un pack
 
+[English](pack-format.md)
+
 Un pack es una carpeta de `public/packs/` con esta forma:
 
 ```

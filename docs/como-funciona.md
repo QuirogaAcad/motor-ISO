@@ -1,5 +1,7 @@
 # Cómo funciona
 
+[English](how-it-works.md)
+
 ## Medidas
 
 Una celda es un rombo de 64×32 píxeles y cada altura sube 16. Un bloque ocupa una celda y dos alturas. Un personaje mide una celda y necesita tres alturas libres, así que pasa por debajo de un techo que esté a dos bloques.

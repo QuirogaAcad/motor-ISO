@@ -15,11 +15,12 @@
 </p>
 
 <p align="center">
-  <a href="#empezar"><b>Empezar</b></a> ·
+  <a href="https://quirogaacad.github.io/motor-ISO/"><b>▶ Jugar la demo</b></a> ·
+  <a href="#empezar">Empezar</a> ·
   <a href="#qué-hace">Qué hace</a> ·
   <a href="#packs-de-arte">Packs de arte</a> ·
   <a href="docs/como-funciona.md">Cómo funciona</a> ·
-  <a href="README.en.md">English</a>
+  <a href="README.md">English</a>
 </p>
 
 El letrero de arriba es un mapa más: lo dibuja el motor, y se puede caminar por arriba y desarmarlo.
@@ -63,7 +64,7 @@ npm install
 npm run dev
 ```
 
-Hace falta Node 22 o más nuevo. Se abre la pista de choques: movete con WASD, saltá con Espacio y esquivá con Shift.
+Hace falta Node 22 o más nuevo. Para arrancar tu propio juego, usá el botón **Use this template** de GitHub. Se abre la pista de choques: movete con WASD, saltá con Espacio y esquivá con Shift.
 
 ## Qué hace
 
