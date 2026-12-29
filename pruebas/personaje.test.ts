@@ -6,7 +6,7 @@ import { alturaVisible, crearIntencion, crearPersonaje, pasoPersonaje, type Inte
 import { mapaDe, pack } from './pack';
 
 const terrenoDe = (alturas: string[], mas: object = {}): Terreno => {
-  const { mundo, props: obstaculos } = crearEscena(mapaDe(alturas, mas), pack);
+  const { mundo, obstaculos } = crearEscena(mapaDe(alturas, mas), pack);
   return { chunk: mundo, tipos: tiposDe(pack), props: obstaculos };
 };
 /** Repite una intención. Los botones se aprietan sólo en el primer paso. */

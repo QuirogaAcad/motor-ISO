@@ -27,6 +27,10 @@ export const fichaTerreno = z.object({
   /** Pisos por esquinas: 16 combinaciones × 16 celdas del paño. */
   pisos: z.record(id, z.object({
     hoja,
+    /** `profundo` no se pisa. `espeso` se cruza despacio, a esa parte de la velocidad. */
+    liquido: z.enum(['profundo', 'espeso']).optional(), velocidad: z.number().min(0.2).max(1).default(1),
+    /** Color de la onda que se abre alrededor de quien lo cruza. */
+    onda: color.default('#ffffff'),
   }).strict()),
   paredes: z.record(id, hoja),
   borde: hoja, cresta: hoja, sombra: hoja,

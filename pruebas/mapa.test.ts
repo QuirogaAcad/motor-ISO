@@ -22,5 +22,12 @@ describe('mapas', () => {
     expect(() => crearEscena(mapaDe(['1'], { bloques: { base: 'queso', alta: 'panel', altaDesde: 3 } }), pack)).toThrow(/queso/);
     expect(() => mapaDe(['1'], { objetos: [['cono', 4, 4]] })).toThrow(/cono/);
   });
+  it('el agua profunda estorba y el aceite frena', () => {
+    const pintado = (letra: string) => crearEscena(mapaDe(['11', '11'], { pisos: { leyenda: { w: 'agua', o: 'aceite' }, esquinas: ['...', `.${letra}${letra}`, `.${letra}${letra}`] } }), pack);
+    const agua = pintado('w'), aceite = pintado('o');
+    expect(agua.obstaculos.map(({ x, y }) => [x, y])).toEqual([[1, 1]]); expect(agua.espeso(1, 1)).toBeUndefined();
+    expect(aceite.obstaculos).toHaveLength(0); expect(aceite.espeso(1.2, 0.8)?.velocidad).toBe(0.5); expect(aceite.espeso(0, 0)).toBeUndefined();
+    expect(agua.liquida(1, 1) && aceite.liquida(1, 1)).toBe(true);
+  });
   it('la pista de choques se puede armar', () => { expect(crearEscena(leerMapa('pista'), pack).bloques.length).toBeGreaterThan(400); });
 });

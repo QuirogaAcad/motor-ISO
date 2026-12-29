@@ -7,6 +7,7 @@ const TOMAS = [
   { mapa: 'pista' },
   { mapa: 'escaleras' },
   { mapa: 'siluetas' },
+  { mapa: 'piletas' },
 ];
 const pedida = process.argv[2], servidor = await createServer({ logLevel: 'error', server: { port: 0, host: '127.0.0.1' } });
 await servidor.listen(); await mkdir('docs/capturas', { recursive: true });

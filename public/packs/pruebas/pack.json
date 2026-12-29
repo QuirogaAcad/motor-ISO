@@ -16,8 +16,8 @@
     "pisos": {
       "asfalto": { "hoja": "piso-asfalto.png" },
       "colchoneta": { "hoja": "piso-colchoneta.png" },
-      "agua": { "hoja": "piso-agua.png" },
-      "aceite": { "hoja": "piso-aceite.png" }
+      "agua": { "hoja": "piso-agua.png", "liquido": "profundo" },
+      "aceite": { "hoja": "piso-aceite.png", "liquido": "espeso", "velocidad": 0.5, "onda": "#b9a3d8" }
     },
     "paredes": { "panel": "pared-panel.png", "franjas": "pared-franjas.png" },
     "borde": "borde.png",

@@ -54,12 +54,13 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
   // Se ordena una sola vez: después, cada cosa que se mueve busca su lugar.
   mundo.sortableChildren = true; mundo.sortChildren(); mundo.sortableChildren = false;
 
-  const ficha = pack.personajes[0]!, reglas: TerrenoReglas = { chunk: escena.mundo, tipos: tiposDe(pack), props: escena.props };
+  const ficha = pack.personajes[0]!, reglas: TerrenoReglas = { chunk: escena.mundo, tipos: tiposDe(pack), props: escena.obstaculos };
   const apoyar = (x: number, y: number): { x: number; y: number; z: number } => ({ x, y, z: superficieInferior(reglas.chunk, reglas.tipos, x, y, 60) ?? 2 });
   const oclusion = crearOclusion(mundo, obstaculos);
   const jugador = crearActor(mundo, reglas, crearPersonaje(apoyar(...mapa.inicio)), ficha, cortarPersonaje(arte, ficha)
     , CONTROL
     , oclusion
+    , escena.espeso
   );
   const actores = [jugador], intencion = crearIntencion();
   const entrada = crearEntrada();
@@ -75,7 +76,7 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
     const { personaje: yo } = jugador;
     entrada.leer(intencion);
     const golpes = yo.golpes;
-    pasoPersonaje(reglas, yo, intencion, PASO, CONTROL);
+    pasoPersonaje(reglas, yo, intencion, PASO, CONTROL, escena.espeso(yo.x, yo.y)?.velocidad);
     if (yo.golpes > golpes) camara.sacudir();
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) reloj.pausar(); else reloj.reanudar(); }, { signal });

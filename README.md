@@ -30,6 +30,7 @@ Hace falta Node 22 o más nuevo.
 - **Escaleras, saltos y caídas:** y si caés de muy alto, duele.
 - **Esquiva:** cruza huecos y, si hay una pared, termina en golpe.
 - **Silueta:** si algo tapa al personaje, igual se ve dónde está.
+- **Líquidos:** el agua profunda corta el paso y el aceite te frena.
 
 ## Controles
 
@@ -49,6 +50,7 @@ Se abren con `?mapa=<id>`.
 | `pista` | Un poco de todo |
 | `escaleras` | Subidas hacia los cuatro lados, saltos y una caída que duele |
 | `siluetas` | Paredes y objetos altos que tapan |
+| `piletas` | Agua profunda y aceite |
 
 ## Comandos
 
