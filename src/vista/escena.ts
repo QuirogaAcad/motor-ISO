@@ -12,6 +12,7 @@ import { crearActor, type Actor } from './actor';
 import { crearCamara } from './camara';
 import type { PackCargado } from './cargar-pack';
 import { cortarPersonaje } from './dibujo-personaje';
+import { crearLuces } from './luces';
 import { crearOclusion, type Obstaculo } from './oclusion';
 import { crearPantalla, type Pantalla } from './pantalla';
 import { CAPAS, MEDIO_ALTO, MEDIO_ANCHO, profundidad, proyectar } from './proyeccion';
@@ -27,12 +28,15 @@ const NIVEL_MAXIMO = 6;
 export interface Medidas {
   cuadros: number; reglasMs: number; vistaMs: number; dibujos: number;
   zonas: string; megas: number;
+  luces: number;
 }
 
 export interface EscenaViva {
   readonly pantalla: Pantalla;
   readonly jugador: Actor;
   readonly medidas: Medidas;
+  /** De 0 a 24. Con `pasa`, el día corre solo. */
+  hora: number; pasa: boolean;
   /** Con `true`, un clic pone un bloque y el otro botón lo saca. */
   construir: boolean;
   /** Pone o saca el bloque de arriba de una celda. Devuelve si se pudo. */
@@ -43,13 +47,15 @@ export interface EscenaViva {
 
 /** Abre un mapa: lo arma, lo dibuja y lo deja andando hasta que se lo destruye. */
 export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCargado): Promise<EscenaViva> {
-  const { pack, textura } = arte, escena = crearEscena(mapa, pack), aplicacion = new Application();
+  const { pack, textura } = arte, escena = crearEscena(mapa, pack), aplicacion = new Application(), fondo = Number.parseInt(pack.fondo.slice(1), 16);
   await aplicacion.init({ background: pack.fondo, antialias: false, roundPixels: true, resolution: 1, preference: 'webgl' });
+  aplicacion.ticker.remove(aplicacion.render, aplicacion);
   destino.append(aplicacion.canvas);
   const mundo = new Container({ isRenderGroup: true });
-  aplicacion.stage.addChild(mundo);
+  const luces = crearLuces(mundo, escena.props, fondo);
   const pantalla = crearPantalla(aplicacion.canvas, ({ ancho, alto }) => {
     aplicacion.renderer.resize(ancho, alto);
+    luces.medir(ancho, alto);
   });
 
   const vestidor = crearVestidor(arte, escena);
@@ -116,6 +122,7 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
   function paso(): void {
     for (const actor of actores) actor.recordar();
     tiempo += PASO;
+    if (viva.pasa) viva.hora = (viva.hora + PASO / 5) % 24;
     const { personaje: yo } = jugador;
     entrada.leer(intencion);
     // Tocar cualquier control corta la caminata.
@@ -138,11 +145,12 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
     }
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) reloj.pausar(); else reloj.reanudar(); }, { signal });
-  const medidas: Medidas = { cuadros: 0, reglasMs: 0, vistaMs: 0, dibujos: 0, zonas: '', megas: 0 };
+  const medidas: Medidas = { cuadros: 0, reglasMs: 0, vistaMs: 0, dibujos: 0, zonas: '', megas: 0, luces: 0 };
   const viva: EscenaViva = {
     pantalla,
     jugador,
     medidas,
+    hora: mapa.hora, pasa: false,
     siluetas: true,
     construir: false,
     cambiar(x, y, pone) {
@@ -163,9 +171,11 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
       entrada.destruir();
       pantalla.destruir();
       terreno.liberar();
+      luces.liberar(); mundo.destroy({ children: true });
       aplicacion.destroy(true, { children: true });
     },
   };
+  const pies = { x: 0, y: 0 };
   aplicacion.ticker.add(({ deltaMS }) => {
     const { ancho, alto } = pantalla.actual;
     const inicio = performance.now();
@@ -180,9 +190,12 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
     mundo.position.set(-minX, -minY);
     terreno.acercar(minX, minY, ancho, alto);
     for (const { sprite, x: px, y: py, ancho: suAncho, alto: suAlto } of recortables) sprite.visible = px < minX + ancho && px + suAncho > minX && py < minY + alto && py + suAlto > minY;
+    proyectar(x, y, z, pies);
+    luces.dibujar(aplicacion.renderer, viva.hora, pies.x, pies.y, tiempo);
     const fin = performance.now(), { zonas, total, megas } = terreno.medida;
     medidas.cuadros++; medidas.reglasMs = trasReglas - inicio; medidas.vistaMs = fin - trasReglas;
     medidas.dibujos = mundo.children.filter(({ visible }) => visible).length; medidas.zonas = `${zonas}/${total}`; medidas.megas = megas;
+    medidas.luces = luces.prendidas;
   });
   return viva;
 }

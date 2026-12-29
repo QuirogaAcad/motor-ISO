@@ -15,6 +15,7 @@ async function iniciar(destino: HTMLElement): Promise<void> {
     const mapa = mapas.find((uno) => uno.id === id); if (!mapa) throw new Error(`No existe el mapa ${id}`);
     delete destino.dataset.lista; (window.motor as EscenaViva | undefined)?.destruir();
     window.motor = await abrirEscena(destino, mapa, arte);
+    if (parametros.has('hora')) window.motor.hora = Number(parametros.get('hora'));
     destino.dataset.lista = mapa.id;
   };
   const inicial = parametros.get('mapa') ?? 'pista';

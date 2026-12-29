@@ -50,5 +50,6 @@
     ["pila-neumaticos", 18, 16]
   ],
   "inicio": [8, 10],
-  "patrullas": []
+  "patrullas": [],
+  "hora": 12
 }

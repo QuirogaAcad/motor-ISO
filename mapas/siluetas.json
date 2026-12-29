@@ -42,5 +42,6 @@
     ["barrera", 8, 16]
   ],
   "inicio": [8, 8],
-  "patrullas": []
+  "patrullas": [],
+  "hora": 12
 }

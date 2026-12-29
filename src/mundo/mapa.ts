@@ -25,6 +25,7 @@ export const esquemaMapa = z.object({
   inicio: celda,
   /** Personajes que dan vueltas solos: van de un punto al otro y vuelven a empezar. */
   patrullas: z.array(z.object({ personaje: id, puntos: z.array(celda).min(2) }).strict()).default([]),
+  hora: z.number().min(0).lt(24).default(12),
 }).strict().superRefine((mapa, contexto) => {
   const ancho = mapa.alturas[0]!.length, fondo = mapa.alturas.length, fallar = (message: string): void => { contexto.addIssue({ code: 'custom', message }); };
   if (ancho > LADO_MAXIMO || fondo > LADO_MAXIMO || mapa.alturas.some((fila) => fila.length !== ancho)) fallar(`Las alturas tienen que ser un rectángulo de hasta ${LADO_MAXIMO}×${LADO_MAXIMO}`);

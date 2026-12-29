@@ -35,6 +35,7 @@ Hace falta Node 22 o más nuevo.
 - **Controles:** teclado, ratón, mando y pantalla táctil.
 - **Mapas grandes:** sólo se prepara lo que está cerca de la cámara.
 - **Terreno editable:** se ponen y se sacan bloques mientras se juega.
+- **Día y noche:** las lámparas prenden de a una cuando oscurece.
 
 ## Controles
 
@@ -58,6 +59,7 @@ Se abren con `?mapa=<id>`.
 | `piletas` | Agua profunda y aceite |
 | `laberinto` | Tres patrullas que buscan su camino |
 | `pista-grande` | 96×96 celdas y 520 objetos |
+| `turno-noche` | Lámparas y cambio de hora |
 
 ## Comandos
 

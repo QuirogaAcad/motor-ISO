@@ -160,7 +160,8 @@
       "huella": { "ancho": 1, "alto": 1 },
       "alto": 7,
       "solido": true,
-      "tapa": false
+      "tapa": false,
+      "luz": { "x": 28, "y": 20, "radio": 110, "color": "#ffe9a8" }
     },
     {
       "id": "resorte",
