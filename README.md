@@ -17,6 +17,7 @@ Hace falta Node 22 o más nuevo.
 ## Qué hace
 
 - **Vista isométrica:** celdas de 64×32 píxeles, con altura de verdad.
+- **Mundo de bloques:** se apilan, se sacan y se puede caminar por arriba o por abajo.
 
 ## Comandos
 
