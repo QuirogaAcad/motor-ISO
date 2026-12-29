@@ -1,7 +1,20 @@
 {
   "name": "motor-iso",
   "version": "0.1.0",
-  "description": "Motor isométrico 2.5D de mundos por bloques, con TypeScript y PixiJS.",
+  "description": "Isometric game engine for the browser, with block worlds and swappable pixel art packs. TypeScript + PixiJS.",
+  "keywords": [
+    "isometric",
+    "game-engine",
+    "pixel-art",
+    "pixijs",
+    "typescript",
+    "gamedev"
+  ],
+  "homepage": "https://github.com/QuirogaAcad/motor-ISO#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QuirogaAcad/motor-ISO.git"
+  },
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -10,7 +23,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build --base=./",
     "tipos": "tsc",
     "pruebas": "vitest run",
     "validar": "tsx herramientas/validar.ts",
