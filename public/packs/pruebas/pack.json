@@ -13,6 +13,12 @@
   ],
   "terreno": {
     "piso": "piso-grilla.png",
+    "pisos": {
+      "asfalto": { "hoja": "piso-asfalto.png" },
+      "colchoneta": { "hoja": "piso-colchoneta.png" },
+      "agua": { "hoja": "piso-agua.png" },
+      "aceite": { "hoja": "piso-aceite.png" }
+    },
     "paredes": { "panel": "pared-panel.png", "franjas": "pared-franjas.png" },
     "borde": "borde.png",
     "cresta": "cresta.png",

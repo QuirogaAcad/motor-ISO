@@ -21,6 +21,10 @@ export type FichaBloque = z.infer<typeof fichaBloque>;
 export const fichaTerreno = z.object({
   /** 4×4 celdas que se repiten sin costura. */
   piso: hoja,
+  /** Pisos por esquinas: 16 combinaciones × 16 celdas del paño. */
+  pisos: z.record(id, z.object({
+    hoja,
+  }).strict()),
   paredes: z.record(id, hoja),
   borde: hoja, cresta: hoja, sombra: hoja,
   detalles: z.object({
@@ -49,6 +53,6 @@ export type Pack = z.infer<typeof esquemaPack>;
 
 /** Hojas del terreno y de los bloques, dentro de la carpeta `terreno/` del pack. */
 export function hojasTerreno({ bloques, terreno }: Pack): string[] {
-  const { piso, paredes, borde, cresta, sombra, detalles } = terreno;
-  return [...new Set([...bloques.map(({ imagen }) => imagen), piso, ...Object.values(paredes), borde, cresta, sombra, detalles.hoja])];
+  const { piso, pisos, paredes, borde, cresta, sombra, detalles } = terreno;
+  return [...new Set([...bloques.map(({ imagen }) => imagen), piso, ...Object.values(pisos).map((uno) => uno.hoja), ...Object.values(paredes), borde, cresta, sombra, detalles.hoja])];
 }

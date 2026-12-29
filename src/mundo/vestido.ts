@@ -7,6 +7,7 @@ export interface AccesoVestido {
   bloque(x: number, y: number, z: number): number;
   /** Material de pared; `undefined` si el bloque trae su propio dibujo entero, como la escalera. */
   pared(id: number): string | undefined;
+  esquina(x: number, y: number): string | undefined;
   ocupado(x: number, y: number, z: number): boolean;
 }
 
@@ -38,6 +39,14 @@ export function vestirBloque(terreno: FichaTerreno, acceso: AccesoVestido, x: nu
 
   const techo = z + 2;
   poner(terreno.piso, kx * 64, ky * 32, 64, 32, -32, -16);
+  const [arriba, derecha, abajo, izquierda] = [acceso.esquina(x, y), acceso.esquina(x + 1, y), acceso.esquina(x + 1, y + 1), acceso.esquina(x, y + 1)];
+  let pintadas = 0;
+  for (const [id, { hoja }] of Object.entries(terreno.pisos)) {
+    const indice = Number(arriba === id) | Number(derecha === id) << 1 | Number(abajo === id) << 2 | Number(izquierda === id) << 3;
+    if (indice === 0) continue;
+    pintadas |= indice;
+    poner(hoja, indice * 64, (ky * LADO + kx) * 32, 64, 32, -32, -16);
+  }
   const sombraAncha = cubre(x - 1, y, techo), sombraFina = cubre(x, y - 1, techo);
   if (sombraAncha) poner(terreno.sombra, 0, 0, 64, 32, -32, -16);
   if (sombraFina) poner(terreno.sombra, 64, 0, 64, 32, -32, -16);
@@ -45,7 +54,7 @@ export function vestirBloque(terreno: FichaTerreno, acceso: AccesoVestido, x: nu
   if (!hay(x, y - 1, z)) poner(terreno.cresta, kx * 32, 24, 32, 24, 0, -24);
 
   const { detalles } = terreno, junto = sombraAncha || sombraFina, suerte = junto || abiertaIzq || abiertaDer ? detalles.enBorde : detalles.enCampo;
-  if (!acceso.ocupado(x, y, techo) && azarCelda(x, y, 1) < suerte) {
+  if (pintadas === 0 && !acceso.ocupado(x, y, techo) && azarCelda(x, y, 1) < suerte) {
     const grupo = detalles.grupos[Math.floor(azarCelda(Math.floor(x / 4), Math.floor(y / 4), 2) * detalles.grupos.length)]!, opciones = junto ? detalles.juntoAPared : grupo;
     const cual = opciones[Math.floor(azarCelda(x, y, 3) * opciones.length)]!;
     poner(detalles.hoja, cual * 32, 0, 32, 24, -16 + Math.floor(azarCelda(x, y, 4) * 17) - 8, -12 + Math.floor(azarCelda(x, y, 5) * 7) - 3);

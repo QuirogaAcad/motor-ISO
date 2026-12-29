@@ -21,6 +21,7 @@ const packs = await Promise.all((await readdir(RAIZ)).map(async (id) => {
   const { terreno } = pack;
   medidas.set(terreno.piso, [256, 128]).set(terreno.borde, [128, 76]).set(terreno.cresta, [128, 48]).set(terreno.sombra, [128, 32]).set(terreno.detalles.hoja, [256, 24]);
   for (const hoja of Object.values(terreno.paredes)) medidas.set(hoja, [128, 192]);
+  for (const { hoja } of Object.values(terreno.pisos)) medidas.set(hoja, [1024, 512]);
   await Promise.all(hojasTerreno(pack).map((hoja) => medir(path.join(RAIZ, id, 'terreno', hoja), ...medidas.get(hoja)!)));
   return pack;
 }));

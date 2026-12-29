@@ -23,6 +23,7 @@ Hace falta Node 22 o más nuevo.
 - **Mapas fáciles de leer:** son archivos de texto donde cada número es la altura de una celda.
 - **Arte intercambiable:** cada pack es una carpeta. Cambiás la carpeta y cambia el juego.
 - **Terreno que se viste solo:** las paredes, los bordes y las sombras aparecen donde hacen falta.
+- **Pisos con bordes redondeados:** asfalto, colchoneta, agua o aceite, con la forma que quieras.
 
 ## Mapas de prueba
 

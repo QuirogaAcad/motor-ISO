@@ -18,10 +18,13 @@ export const esquemaMapa = z.object({
   alturas: z.array(z.string().regex(/^[0-9]+$/)).min(1),
   /** El nivel de su celda es la parte alta de la escalera. */
   escaleras: z.array(z.object({ x: entero, y: entero, hacia: z.enum(['norte', 'sur', 'este', 'oeste']) }).strict()).default([]),
+  /** Pisos pintados por esquina: una fila y una columna más que las alturas. `.` deja el piso de base. */
+  pisos: z.object({ leyenda: z.record(z.string().length(1), id), esquinas: z.array(z.string()) }).strict().optional(),
   inicio: celda,
 }).strict().superRefine((mapa, contexto) => {
   const ancho = mapa.alturas[0]!.length, fondo = mapa.alturas.length, fallar = (message: string): void => { contexto.addIssue({ code: 'custom', message }); };
   if (ancho > LADO_MAXIMO || fondo > LADO_MAXIMO || mapa.alturas.some((fila) => fila.length !== ancho)) fallar(`Las alturas tienen que ser un rectángulo de hasta ${LADO_MAXIMO}×${LADO_MAXIMO}`);
+  if (mapa.pisos && (mapa.pisos.esquinas.length !== fondo + 1 || mapa.pisos.esquinas.some((fila) => fila.length !== ancho + 1))) fallar('Los pisos llevan una fila y una columna más que las alturas');
   const adentro = (que: string, x: number, y: number): void => { if (nivelDe(mapa, x, y) === 0) fallar(`${que} está fuera del piso (${x}, ${y})`); };
   adentro('El inicio', ...mapa.inicio);
   for (const { x, y } of mapa.escaleras) if (nivelDe(mapa, x, y) < 2) fallar(`La escalera de (${x}, ${y}) necesita al menos dos niveles`);
@@ -35,6 +38,8 @@ export interface BloqueUbicado { x: number; y: number; z: number; id: number }
 export interface Escena {
   mundo: MundoChunks;
   bloques: BloqueUbicado[];
+  /** Piso pintado en una esquina, o `undefined` si es el de base. */
+  esquina(x: number, y: number): string | undefined;
 }
 
 /** Arma el mundo que describe un mapa con las piezas de un pack. */
@@ -55,7 +60,11 @@ export function crearEscena(mapa: Mapa, pack: Pack): Escena {
       bloques.push({ x, y, z: i * 2, id: cual });
     }
   }
+  const { leyenda = {}, esquinas = [] } = mapa.pisos ?? {};
+  for (const cual of Object.values(leyenda)) if (!pack.terreno.pisos[cual]) throw new Error(`El pack ${pack.id} no tiene el piso ${cual}`);
+  const esquina = (x: number, y: number): string | undefined => { const letra = esquinas[y]?.[x]; return letra === undefined ? undefined : leyenda[letra]; };
   return {
     mundo, bloques,
+    esquina,
   };
 }

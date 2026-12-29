@@ -11,12 +11,13 @@ export interface Vestidor {
 }
 
 /** Lleva a sprites lo que decide `vestirBloque`. */
-export function crearVestidor({ pack, textura }: PackCargado, { mundo }: Escena): Vestidor {
+export function crearVestidor({ pack, textura }: PackCargado, { mundo, esquina }: Escena): Vestidor {
   const bloques = new Map(pack.bloques.map((ficha) => [ficha.id, ficha]));
   const recortes = new Map<string, Texture>(), tintes = pack.terreno.luzPorAltura;
   const bloque = (x: number, y: number, z: number): number => (z >= 0 && z < ALTURA_CHUNK && mundo.contiene(x, y) ? mundo.obtener(x, y, z) : 0);
   const acceso: AccesoVestido = {
     bloque, pared: (id) => bloques.get(id)?.pared,
+    esquina,
     ocupado: () => false,
   };
   function recorte(hoja: string, x: number, y: number, ancho: number, alto: number): Texture {

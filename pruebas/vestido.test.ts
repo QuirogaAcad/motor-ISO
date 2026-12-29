@@ -6,9 +6,11 @@ import { leerMapa, pack } from './pack';
 const { terreno } = pack, { paredes } = terreno, PAREDES: Record<number, string | undefined> = { 1: 'panel', 2: 'franjas' };
 /** Mundo de prueba: los bloques de cada celda, de abajo hacia arriba. El 9 es una escalera. */
 function acceso(columnas: Record<string, number[]>
+  , esquina: AccesoVestido['esquina'] = () => undefined
 ): AccesoVestido {
   return {
     bloque: (x, y, z) => columnas[`${x},${y}`]?.[z / 2] ?? 0, pared: (id) => PAREDES[id], ocupado: () => true,
+    esquina,
   };
 }
 const hojas = (mundo: AccesoVestido, x: number, y: number, z: number): string[] => vestirBloque(terreno, mundo, x, y, z).map(({ hoja }) => hoja);
@@ -29,11 +31,18 @@ describe('vestido del terreno', () => {
     expect(hojas(mundo, 0, 0, 0).filter((hoja) => hoja === paredes.panel)).toHaveLength(2);
   });
   it('un vecino más alto atrás da sombra', () => { expect(hojas(acceso({ '0,0': [1], '-1,0': [1, 1] }), 0, 0, 0)).toContain(terreno.sombra); });
+  it('el piso pintado elige el cuadro según qué esquinas toca', () => {
+    const cuadro = (pintadas: string[]): number | undefined => { const pieza = vestirBloque(terreno, acceso({ '0,0': [1] }, (x, y) => (pintadas.includes(`${x},${y}`) ? 'asfalto' : undefined)), 0, 0, 0).find(({ hoja }) => hoja === terreno.pisos.asfalto!.hoja); return pieza && pieza.x / 64; };
+    expect(cuadro([])).toBeUndefined();
+    expect([cuadro(['0,0']), cuadro(['1,0']), cuadro(['1,1']), cuadro(['0,1'])]).toEqual([1, 2, 4, 8]);
+    expect(cuadro(['0,0', '1,0', '1,1', '0,1'])).toBe(15);
+  });
   it('el mismo mapa siempre se viste igual', () => {
     const vestir = (): string => {
-      const { mundo, bloques } = crearEscena(leerMapa('pista'), pack), ids = new Map(pack.bloques.map(({ id, pared }) => [id, pared]));
+      const { mundo, bloques, esquina } = crearEscena(leerMapa('pista'), pack), ids = new Map(pack.bloques.map(({ id, pared }) => [id, pared]));
       const suyo: AccesoVestido = {
         bloque: (x, y, z) => (z >= 0 && mundo.contiene(x, y) ? mundo.obtener(x, y, z) : 0), pared: (id) => ids.get(id), ocupado: () => false,
+        esquina,
       };
       return JSON.stringify(bloques.map(({ x, y, z }) => vestirBloque(terreno, suyo, x, y, z)));
     };
