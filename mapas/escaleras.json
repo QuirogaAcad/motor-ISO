@@ -49,5 +49,6 @@
     ["caja", 12, 16],
     ["pila-neumaticos", 18, 16]
   ],
-  "inicio": [8, 10]
+  "inicio": [8, 10],
+  "patrullas": []
 }

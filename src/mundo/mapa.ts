@@ -23,6 +23,8 @@ export const esquemaMapa = z.object({
   pisos: z.object({ leyenda: z.record(z.string().length(1), id), esquinas: z.array(z.string()) }).strict().optional(),
   objetos: z.array(z.tuple([id, entero, entero])).default([]),
   inicio: celda,
+  /** Personajes que dan vueltas solos: van de un punto al otro y vuelven a empezar. */
+  patrullas: z.array(z.object({ personaje: id, puntos: z.array(celda).min(2) }).strict()).default([]),
 }).strict().superRefine((mapa, contexto) => {
   const ancho = mapa.alturas[0]!.length, fondo = mapa.alturas.length, fallar = (message: string): void => { contexto.addIssue({ code: 'custom', message }); };
   if (ancho > LADO_MAXIMO || fondo > LADO_MAXIMO || mapa.alturas.some((fila) => fila.length !== ancho)) fallar(`Las alturas tienen que ser un rectángulo de hasta ${LADO_MAXIMO}×${LADO_MAXIMO}`);
@@ -31,6 +33,7 @@ export const esquemaMapa = z.object({
   adentro('El inicio', ...mapa.inicio);
   for (const { x, y } of mapa.escaleras) if (nivelDe(mapa, x, y) < 2) fallar(`La escalera de (${x}, ${y}) necesita al menos dos niveles`);
   for (const [cual, x, y] of mapa.objetos) adentro(cual, x, y);
+  for (const { puntos } of mapa.patrullas) for (const [x, y] of puntos) adentro('Una patrulla', x, y);
 });
 export type Mapa = z.infer<typeof esquemaMapa>;
 

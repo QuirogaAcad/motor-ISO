@@ -102,5 +102,24 @@
     ["caja", 21, 1],
     ["barril", 22, 1]
   ],
-  "inicio": [11, 14]
+  "inicio": [11, 14],
+  "patrullas": [
+    {
+      "personaje": "dummy",
+      "puntos": [
+        [4, 12],
+        [12, 12],
+        [12, 20],
+        [4, 16]
+      ]
+    },
+    {
+      "personaje": "dummy",
+      "puntos": [
+        [2, 12],
+        [2, 18],
+        [8, 18]
+      ]
+    }
+  ]
 }

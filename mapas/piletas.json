@@ -72,5 +72,14 @@
     ["caja", 20, 18],
     ["resorte", 15, 15]
   ],
-  "inicio": [11, 12]
+  "inicio": [11, 12],
+  "patrullas": [
+    {
+      "personaje": "dummy",
+      "puntos": [
+        [10, 13],
+        [3, 13]
+      ]
+    }
+  ]
 }

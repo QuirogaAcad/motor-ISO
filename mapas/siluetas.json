@@ -41,5 +41,6 @@
     ["barrera", 7, 16],
     ["barrera", 8, 16]
   ],
-  "inicio": [8, 8]
+  "inicio": [8, 8],
+  "patrullas": []
 }

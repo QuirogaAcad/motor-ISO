@@ -31,6 +31,8 @@ Hace falta Node 22 o más nuevo.
 - **Esquiva:** cruza huecos y, si hay una pared, termina en golpe.
 - **Silueta:** si algo tapa al personaje, igual se ve dónde está.
 - **Líquidos:** el agua profunda corta el paso y el aceite te frena.
+- **Caminos:** hacés clic y el personaje llega solo. Las patrullas usan lo mismo.
+- **Controles:** teclado y ratón.
 
 ## Controles
 
@@ -39,6 +41,7 @@ Hace falta Node 22 o más nuevo.
 | Moverse | WASD o flechas |
 | Saltar | Espacio |
 | Esquivar | Shift o K |
+| Ir hasta un lugar | Clic |
 | Acercar y alejar | Rueda |
 
 ## Mapas de prueba
@@ -51,6 +54,7 @@ Se abren con `?mapa=<id>`.
 | `escaleras` | Subidas hacia los cuatro lados, saltos y una caída que duele |
 | `siluetas` | Paredes y objetos altos que tapan |
 | `piletas` | Agua profunda y aceite |
+| `laberinto` | Tres patrullas que buscan su camino |
 
 ## Comandos
 
