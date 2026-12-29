@@ -22,6 +22,7 @@ Hace falta Node 22 o más nuevo.
 - **Mundo de bloques:** se apilan, se sacan y se puede caminar por arriba o por abajo.
 - **Mapas fáciles de leer:** son archivos de texto donde cada número es la altura de una celda.
 - **Arte intercambiable:** cada pack es una carpeta. Cambiás la carpeta y cambia el juego.
+- **Terreno que se viste solo:** las paredes, los bordes y las sombras aparecen donde hacen falta.
 
 ## Mapas de prueba
 

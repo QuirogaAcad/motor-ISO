@@ -18,6 +18,9 @@ const packs = await Promise.all((await readdir(RAIZ)).map(async (id) => {
   const pack = esquemaPack.parse(JSON.parse(await readFile(path.join(RAIZ, id, 'pack.json'), 'utf8'))), medidas = new Map<string, [number, number]>();
   if (pack.id !== id) errores.push(`El pack de la carpeta ${id} se llama ${pack.id}`);
   for (const { imagen } of pack.bloques) medidas.set(imagen, [64, 64]);
+  const { terreno } = pack;
+  medidas.set(terreno.piso, [256, 128]).set(terreno.borde, [128, 76]).set(terreno.cresta, [128, 48]).set(terreno.sombra, [128, 32]).set(terreno.detalles.hoja, [256, 24]);
+  for (const hoja of Object.values(terreno.paredes)) medidas.set(hoja, [128, 192]);
   await Promise.all(hojasTerreno(pack).map((hoja) => medir(path.join(RAIZ, id, 'terreno', hoja), ...medidas.get(hoja)!)));
   return pack;
 }));

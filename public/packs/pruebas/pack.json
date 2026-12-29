@@ -4,11 +4,35 @@
   "version": "1.0.0",
   "fondo": "#1b2130",
   "bloques": [
-    { "id": 1, "nombre": "panel", "imagen": "bloque.png" },
-    { "id": 2, "nombre": "franjas", "imagen": "bloque.png" },
+    { "id": 1, "nombre": "panel", "imagen": "bloque.png", "pared": "panel" },
+    { "id": 2, "nombre": "franjas", "imagen": "bloque.png", "pared": "franjas" },
     { "id": 10, "nombre": "escalera-norte", "imagen": "escalera-norte.png", "direccion": "norte" },
     { "id": 11, "nombre": "escalera-sur", "imagen": "escalera-sur.png", "direccion": "sur" },
     { "id": 12, "nombre": "escalera-este", "imagen": "escalera-este.png", "direccion": "este" },
     { "id": 13, "nombre": "escalera-oeste", "imagen": "escalera-oeste.png", "direccion": "oeste" }
-  ]
+  ],
+  "terreno": {
+    "piso": "piso-grilla.png",
+    "paredes": { "panel": "pared-panel.png", "franjas": "pared-franjas.png" },
+    "borde": "borde.png",
+    "cresta": "cresta.png",
+    "sombra": "sombra.png",
+    "detalles": {
+      "hoja": "detalles.png",
+      "enCampo": 0.05,
+      "enBorde": 0.12,
+      "grupos": [
+        [0, 1],
+        [2, 3],
+        [4, 5],
+        [6, 7]
+      ],
+      "juntoAPared": [0, 2, 5]
+    },
+    "luzPorAltura": [
+      "#e4e7f0",
+      "#f4f6fa",
+      "#ffffff"
+    ]
+  }
 }
