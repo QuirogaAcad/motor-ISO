@@ -4,3 +4,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #1b2130; col
 #escena { position: fixed; inset: 0; }
 #escena canvas { display: block; image-rendering: pixelated; touch-action: none; }
 .falla { padding: 2rem; color: var(--amarillo); }
+.tactil { position: absolute; inset: 0; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.tactil[hidden] { display: none; }
+.tactil-base, .tactil-boton { position: absolute; pointer-events: auto; touch-action: none; border-radius: 50%; border: 3px solid var(--amarillo); background: #16181f99; }
+.tactil-base { left: 24px; bottom: 24px; width: 128px; height: 128px; }
+.tactil-perilla { position: absolute; left: 36px; top: 36px; width: 50px; height: 50px; border-radius: 50%; background: var(--amarillo); }
+.tactil-boton { width: 68px; height: 68px; color: var(--amarillo); font: inherit; font-size: 24px; }
+.tactil-saltar { right: 24px; bottom: 84px; } .tactil-esquivar { right: 104px; bottom: 24px; }

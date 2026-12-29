@@ -1,4 +1,6 @@
 import type { Intencion } from '../reglas/personaje';
+import { leerMando, mandoEnchufado, type EstadoMando } from './mando';
+import { crearTactil } from './tactil';
 import { crearTeclado, type Pedido } from './teclado';
 
 /** Pasa de los ejes de la pantalla a los del mundo, que están girados 45°. Conserva la fuerza de la palanca. */
@@ -11,17 +13,22 @@ export interface Entrada { /** Escribe lo que se pidió desde el paso anterior. 
 
 /** Junta todo lo que puede manejar al personaje. */
 export function crearEntrada(
+  destino: HTMLElement,
 ): Entrada {
   const teclado = crearTeclado(), pedido: Pedido = { x: 0, y: 0, saltar: false, esquivar: false };
+  const tactil = crearTactil(destino), estado: EstadoMando = { saltar: false, esquivar: false };
   return {
     leer(intencion) {
       teclado.leer(pedido);
+      const mando = mandoEnchufado(); if (mando) leerMando(mando, estado, pedido);
+      tactil.leer(pedido);
       aMundo(pedido.x, pedido.y, intencion);
       intencion.saltar = pedido.saltar;
       intencion.esquivar = pedido.esquivar;
     },
     destruir() {
       teclado.destruir();
+      tactil.destruir();
     },
   };
 }

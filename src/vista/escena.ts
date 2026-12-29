@@ -66,7 +66,7 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
     , escena.espeso
   );
   const actores = [jugador], intencion = crearIntencion();
-  const entrada = crearEntrada();
+  const entrada = crearEntrada(destino);
   const camara = crearCamara();
   const caminar = (desde: Actor, hasta: { x: number; y: number; z: number }): Caminata | null => {
     const { personaje: p } = desde, pasos: Transicion[] | null = p.enSuelo ? buscarCamino(reglas.chunk, reglas.tipos, { x: Math.round(p.x), y: Math.round(p.y), z: p.z }, hasta, { salto: 0 }, reglas.props) : null;

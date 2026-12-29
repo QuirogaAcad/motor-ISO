@@ -32,17 +32,17 @@ Hace falta Node 22 o más nuevo.
 - **Silueta:** si algo tapa al personaje, igual se ve dónde está.
 - **Líquidos:** el agua profunda corta el paso y el aceite te frena.
 - **Caminos:** hacés clic y el personaje llega solo. Las patrullas usan lo mismo.
-- **Controles:** teclado y ratón.
+- **Controles:** teclado, ratón, mando y pantalla táctil.
 
 ## Controles
 
-| Acción | Tecla |
-| --- | --- |
-| Moverse | WASD o flechas |
-| Saltar | Espacio |
-| Esquivar | Shift o K |
-| Ir hasta un lugar | Clic |
-| Acercar y alejar | Rueda |
+| Acción | Teclado y ratón | Mando | Táctil |
+| --- | --- | --- | --- |
+| Moverse | WASD o flechas | Palanca o cruz | Palanca |
+| Saltar | Espacio | A | ▲ |
+| Esquivar | Shift o K | B, X, LB o RB | » |
+| Ir hasta un lugar | Clic | | |
+| Acercar y alejar | Rueda | | |
 
 ## Mapas de prueba
 
