@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import { fichaProp } from './props';
+import type { TiposBloque } from './superficies';
+import { fichaPersonaje } from '../reglas/ficha';
 
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), hoja = z.string().regex(/^[a-z0-9-]+\.png$/), color = z.string().regex(/^#[0-9a-f]{6}$/);
 const probabilidad = z.number().min(0).max(1);
@@ -46,9 +48,11 @@ export const esquemaPack = z.object({
   bloques: z.array(fichaBloque).min(1),
   terreno: fichaTerreno,
   objetos: z.array(fichaProp),
+  personajes: z.array(fichaPersonaje).min(1),
 }).strict().superRefine((pack, contexto) => {
   const repetido = (que: string, lista: readonly (string | number)[]): void => { if (new Set(lista).size !== lista.length) contexto.addIssue({ code: 'custom', message: `${que} repetidos` }); };
   repetido('Ids de bloque', pack.bloques.map((uno) => uno.id)); repetido('Nombres de bloque', pack.bloques.map((uno) => uno.nombre));
+  repetido('Objetos', pack.objetos.map((uno) => uno.id)); repetido('Personajes', pack.personajes.map((uno) => uno.id));
   for (const { nombre, pared } of pack.bloques) if (pared && !pack.terreno.paredes[pared]) contexto.addIssue({ code: 'custom', message: `El bloque ${nombre} pide la pared ${pared}, que no existe` });
 });
 export type Pack = z.infer<typeof esquemaPack>;
@@ -58,3 +62,6 @@ export function hojasTerreno({ bloques, terreno }: Pack): string[] {
   const { piso, pisos, paredes, borde, cresta, sombra, detalles } = terreno;
   return [...new Set([...bloques.map(({ imagen }) => imagen), piso, ...Object.values(pisos).map((uno) => uno.hoja), ...Object.values(paredes), borde, cresta, sombra, detalles.hoja])];
 }
+
+/** Lo que las reglas necesitan de cada bloque. */
+export const tiposDe = ({ bloques }: Pick<Pack, 'bloques'>): TiposBloque => Object.fromEntries(bloques.map(({ id: cual, direccion }) => [cual, direccion ? { solido: true, direccion } : { solido: true }]));

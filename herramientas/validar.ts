@@ -3,6 +3,7 @@ import path from 'node:path';
 import { PNG } from 'pngjs';
 import { crearEscena, esquemaMapa } from '../src/mundo/mapa';
 import { esquemaPack, hojasTerreno } from '../src/mundo/pack';
+import { marcoDe } from '../src/reglas/ficha';
 
 /** Revisa todos los packs y mapas: que no falte ninguna hoja, que midan lo que tienen que medir y que los mapas se puedan armar. */
 const errores: string[] = [], RAIZ = 'public/packs';
@@ -24,6 +25,7 @@ const packs = await Promise.all((await readdir(RAIZ)).map(async (id) => {
   for (const { hoja } of Object.values(terreno.pisos)) medidas.set(hoja, [1024, 512]);
   await Promise.all(hojasTerreno(pack).map((hoja) => medir(path.join(RAIZ, id, 'terreno', hoja), ...medidas.get(hoja)!)));
   await Promise.all(pack.objetos.map(({ hoja, tamano }) => medir(path.join(RAIZ, id, 'objetos', hoja), tamano.ancho, tamano.alto)));
+  await Promise.all(pack.personajes.flatMap((ficha) => Object.values(ficha.animaciones).map((animacion) => { const { ancho, alto } = marcoDe(ficha, animacion); return medir(path.join(RAIZ, id, 'personajes', ficha.id, animacion.hoja), ancho * animacion.cuadros, alto * 8); })));
   return pack;
 }));
 const mapas = await readdir('mapas');

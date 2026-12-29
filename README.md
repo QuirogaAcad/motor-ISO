@@ -25,6 +25,13 @@ Hace falta Node 22 o más nuevo.
 - **Terreno que se viste solo:** las paredes, los bordes y las sombras aparecen donde hacen falta.
 - **Pisos con bordes redondeados:** asfalto, colchoneta, agua o aceite, con la forma que quieras.
 - **Objetos:** se chocan, y se dibujan adelante o atrás según dónde estés.
+- **Movimiento parejo:** el juego va a la misma velocidad en una compu rápida y en una lenta.
+
+## Controles
+
+| Acción | Tecla |
+| --- | --- |
+| Moverse | WASD o flechas |
 
 ## Mapas de prueba
 

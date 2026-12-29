@@ -1,13 +1,25 @@
 import { Application, Container, Sprite } from 'pixi.js';
+import { crearRelojFijo, type RelojFijo } from '../entrada/reloj';
+import { crearEntrada } from '../entrada/entrada';
 import { crearEscena, type Mapa } from '../mundo/mapa';
+import { tiposDe } from '../mundo/pack';
+import { superficieInferior } from '../mundo/superficies';
+import { CONTROL } from '../reglas/control';
+import { crearIntencion, crearPersonaje, pasoPersonaje, type Terreno as TerrenoReglas } from '../reglas/personaje';
+import { crearActor, type Actor } from './actor';
 import type { PackCargado } from './cargar-pack';
+import { cortarPersonaje } from './dibujo-personaje';
 import { crearPantalla, type Pantalla } from './pantalla';
 import { CAPAS, profundidad, proyectar } from './proyeccion';
 import { Terreno } from './terreno';
 import { crearVestidor } from './vestidor';
 
+/** Segundos que dura un paso de las reglas. */
+const PASO = 1 / 60;
+
 export interface EscenaViva {
   readonly pantalla: Pantalla;
+  readonly jugador: Actor;
   destruir(): void;
 }
 
@@ -32,16 +44,39 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
   // Se ordena una sola vez: después, cada cosa que se mueve busca su lugar.
   mundo.sortableChildren = true; mundo.sortChildren(); mundo.sortableChildren = false;
 
+  const ficha = pack.personajes[0]!, reglas: TerrenoReglas = { chunk: escena.mundo, tipos: tiposDe(pack), props: escena.props };
+  const apoyar = (x: number, y: number): { x: number; y: number; z: number } => ({ x, y, z: superficieInferior(reglas.chunk, reglas.tipos, x, y, 60) ?? 2 });
+  const jugador = crearActor(mundo, reglas, crearPersonaje(apoyar(...mapa.inicio)), ficha, cortarPersonaje(arte, ficha)
+  );
+  const actores = [jugador], intencion = crearIntencion();
+  const entrada = crearEntrada();
+  const control = new AbortController(), { signal } = control;
+
+  let tiempo = 0;
+  const reloj: RelojFijo = crearRelojFijo();
+  function paso(): void {
+    for (const actor of actores) actor.recordar();
+    tiempo += PASO;
+    const { personaje: yo } = jugador;
+    entrada.leer(intencion);
+    pasoPersonaje(reglas, yo, intencion, PASO, CONTROL);
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) reloj.pausar(); else reloj.reanudar(); }, { signal });
   const viva: EscenaViva = {
     pantalla,
+    jugador,
     destruir() {
+      control.abort();
       aplicacion.ticker.stop();
+      entrada.destruir();
       pantalla.destruir();
       aplicacion.destroy(true, { children: true });
     },
   };
-  aplicacion.ticker.add(() => {
+  aplicacion.ticker.add(({ deltaMS }) => {
     const { ancho, alto } = pantalla.actual;
+    const mezcla = reloj.avanzar(deltaMS / 1000, paso);
+    for (const actor of actores) actor.dibujar(tiempo, mezcla);
     const centro = proyectar(mapa.alturas[0]!.length / 2, mapa.alturas.length / 2, 2);
     mundo.position.set(Math.round(ancho / 2 - centro.x), Math.round(alto / 2 - centro.y));
   });

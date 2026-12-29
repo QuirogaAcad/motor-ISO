@@ -182,5 +182,17 @@
       "solido": true,
       "tapa": false
     }
+  ],
+  "personajes": [
+    {
+      "id": "dummy",
+      "nombre": "Dummy",
+      "tamano": { "ancho": 64, "alto": 96 },
+      "ancla": { "x": 32, "y": 88 },
+      "animaciones": {
+        "quieto": { "hoja": "quieto.png", "cuadros": 4, "fps": 4 },
+        "caminar": { "hoja": "caminar.png", "cuadros": 6, "fps": 10 }
+      }
+    }
   ]
 }
