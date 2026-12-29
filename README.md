@@ -26,12 +26,14 @@ Hace falta Node 22 o más nuevo.
 - **Pisos con bordes redondeados:** asfalto, colchoneta, agua o aceite, con la forma que quieras.
 - **Objetos:** se chocan, y se dibujan adelante o atrás según dónde estés.
 - **Movimiento parejo:** el juego va a la misma velocidad en una compu rápida y en una lenta.
+- **Píxeles nítidos:** se ven del mismo tamaño en cualquier pantalla.
 
 ## Controles
 
 | Acción | Tecla |
 | --- | --- |
 | Moverse | WASD o flechas |
+| Acercar y alejar | Rueda |
 
 ## Mapas de prueba
 

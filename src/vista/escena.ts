@@ -7,6 +7,7 @@ import { superficieInferior } from '../mundo/superficies';
 import { CONTROL } from '../reglas/control';
 import { crearIntencion, crearPersonaje, pasoPersonaje, type Terreno as TerrenoReglas } from '../reglas/personaje';
 import { crearActor, type Actor } from './actor';
+import { crearCamara } from './camara';
 import type { PackCargado } from './cargar-pack';
 import { cortarPersonaje } from './dibujo-personaje';
 import { crearPantalla, type Pantalla } from './pantalla';
@@ -50,7 +51,9 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
   );
   const actores = [jugador], intencion = crearIntencion();
   const entrada = crearEntrada();
+  const camara = crearCamara();
   const control = new AbortController(), { signal } = control;
+  window.addEventListener('wheel', ({ deltaY }) => { if (deltaY) pantalla.acercar(deltaY < 0 ? 1 : -1); }, { signal, passive: true });
 
   let tiempo = 0;
   const reloj: RelojFijo = crearRelojFijo();
@@ -77,8 +80,10 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
     const { ancho, alto } = pantalla.actual;
     const mezcla = reloj.avanzar(deltaMS / 1000, paso);
     for (const actor of actores) actor.dibujar(tiempo, mezcla);
-    const centro = proyectar(mapa.alturas[0]!.length / 2, mapa.alturas.length / 2, 2);
-    mundo.position.set(Math.round(ancho / 2 - centro.x), Math.round(alto / 2 - centro.y));
+    const { x, y, z } = jugador.visto;
+    camara.seguir(x, y, z, deltaMS / 1000);
+    const { x: minX, y: minY } = camara.esquina(ancho, alto);
+    mundo.position.set(-minX, -minY);
   });
   return viva;
 }
