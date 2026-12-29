@@ -4,6 +4,7 @@ import type { Control } from '../reglas/control';
 import type { FichaPersonaje } from '../reglas/ficha';
 import { alturaVisible, type Personaje, type Terreno } from '../reglas/personaje';
 import { elegirPose, filaDe, type CuadrosPersonaje } from './dibujo-personaje';
+import type { Oclusion } from './oclusion';
 import { crearTapa, ordenEntidad } from './orden-entidades';
 import { ordenarMovil } from './orden-moviles';
 import { CAPAS, profundidad, proyectar } from './proyeccion';
@@ -24,6 +25,7 @@ export interface Actor {
 /** Un personaje en pantalla: su dibujo, su sombra y lo que lo rodea. */
 export function crearActor(mundo: Container, terreno: Terreno, personaje: Personaje, ficha: FichaPersonaje, cuadros: CuadrosPersonaje
   , control: Control
+  , oclusion: Oclusion | null
 ): Actor {
   const sprite = new Sprite(cuadros.cuadro('quieto', 0, 0)), sombra = new Graphics().ellipse(0, 0, 15, 7).fill({ color: 0x14161c, alpha: 0.4 });
   mundo.addChild(sombra, sprite);
@@ -59,6 +61,7 @@ export function crearActor(mundo: Container, terreno: Terreno, personaje: Person
         una.visible = mareado; if (!mareado) return;
         const giro = tiempo * 7 + i * Math.PI * 2 / 3; una.position.set(Math.round(punto.x + Math.cos(giro) * 16), Math.round(punto.y - 66 + Math.sin(giro) * 6)); una.zIndex = sprite.zIndex + 0.002; ordenarMovil(mundo, una);
       });
+      oclusion?.actualizar(sprite, cuadros.silueta(nombre, fila, cuadro), personaje.z);
     },
   };
 }

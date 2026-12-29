@@ -10,8 +10,9 @@ import { crearActor, type Actor } from './actor';
 import { crearCamara } from './camara';
 import type { PackCargado } from './cargar-pack';
 import { cortarPersonaje } from './dibujo-personaje';
+import { crearOclusion, type Obstaculo } from './oclusion';
 import { crearPantalla, type Pantalla } from './pantalla';
-import { CAPAS, profundidad, proyectar } from './proyeccion';
+import { CAPAS, MEDIO_ALTO, MEDIO_ANCHO, profundidad, proyectar } from './proyeccion';
 import { Terreno } from './terreno';
 import { crearVestidor } from './vestidor';
 
@@ -21,6 +22,7 @@ const PASO = 1 / 60;
 export interface EscenaViva {
   readonly pantalla: Pantalla;
   readonly jugador: Actor;
+  siluetas: boolean;
   destruir(): void;
 }
 
@@ -38,17 +40,26 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
   const vestidor = crearVestidor(arte, escena);
   const terreno = new Terreno(mundo, vestidor);
   for (const bloque of escena.bloques) terreno.registrar(bloque);
+  const cubo = textura(`terreno/${pack.bloques.find(({ direccion }) => !direccion)!.imagen}`), obstaculos: Obstaculo[] = [];
+  const taparCon = (x: number, y: number, z: number, visible: boolean): Obstaculo => {
+    const punto = proyectar(x, y, z + 2), uno = { x: punto.x - MEDIO_ANCHO, y: punto.y - MEDIO_ALTO, ancho: cubo.width, alto: cubo.height, orden: profundidad(x, y, z, CAPAS.terreno), textura: cubo, techo: z + 2, visible };
+    obstaculos.push(uno); return uno;
+  };
+  for (const { x, y, z } of escena.bloques) taparCon(x, y, z, true);
   for (const { ficha, x, y, z } of escena.props) {
     const dibujo = textura(`objetos/${ficha.hoja}`), sprite = new Sprite(dibujo), punto = proyectar(x, y, z), orden = profundidad(x + ficha.huella.ancho - 1, y + ficha.huella.alto - 1, z, CAPAS.props);
     sprite.position.set(punto.x - ficha.ancla.x, punto.y - ficha.ancla.y); sprite.zIndex = orden; mundo.addChild(sprite);
+    if (ficha.tapa) obstaculos.push({ x: sprite.x, y: sprite.y, ancho: dibujo.width, alto: dibujo.height, orden, textura: dibujo, techo: z + ficha.alto, visible: true });
   }
   // Se ordena una sola vez: después, cada cosa que se mueve busca su lugar.
   mundo.sortableChildren = true; mundo.sortChildren(); mundo.sortableChildren = false;
 
   const ficha = pack.personajes[0]!, reglas: TerrenoReglas = { chunk: escena.mundo, tipos: tiposDe(pack), props: escena.props };
   const apoyar = (x: number, y: number): { x: number; y: number; z: number } => ({ x, y, z: superficieInferior(reglas.chunk, reglas.tipos, x, y, 60) ?? 2 });
+  const oclusion = crearOclusion(mundo, obstaculos);
   const jugador = crearActor(mundo, reglas, crearPersonaje(apoyar(...mapa.inicio)), ficha, cortarPersonaje(arte, ficha)
     , CONTROL
+    , oclusion
   );
   const actores = [jugador], intencion = crearIntencion();
   const entrada = crearEntrada();
@@ -71,6 +82,7 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
   const viva: EscenaViva = {
     pantalla,
     jugador,
+    siluetas: true,
     destruir() {
       control.abort();
       aplicacion.ticker.stop();
@@ -82,7 +94,9 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
   aplicacion.ticker.add(({ deltaMS }) => {
     const { ancho, alto } = pantalla.actual;
     const mezcla = reloj.avanzar(deltaMS / 1000, paso);
+    const mostrar = viva.siluetas;
     for (const actor of actores) actor.dibujar(tiempo, mezcla);
+    if (!mostrar) oclusion.ocultar();
     const { x, y, z } = jugador.visto;
     camara.seguir(x, y, z, deltaMS / 1000);
     const { x: minX, y: minY } = camara.esquina(ancho, alto);

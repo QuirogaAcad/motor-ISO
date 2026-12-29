@@ -26,6 +26,8 @@ export function elegirPose(p: Personaje, { animaciones }: FichaPersonaje, tiempo
 
 export interface CuadrosPersonaje {
   cuadro(nombre: NombreAnimacion, fila: number, cual: number): Texture;
+  /** La misma figura en blanco, para teñirla. */
+  silueta(nombre: NombreAnimacion, fila: number, cual: number): Texture;
   ancla(nombre: NombreAnimacion): { x: number; y: number };
 }
 
@@ -35,11 +37,21 @@ export function cortarPersonaje({ textura }: PackCargado, ficha: FichaPersonaje)
     const { ancho, alto, ancla } = marcoDe(ficha, animacion), hoja = textura(`personajes/${ficha.id}/${animacion.hoja}`);
     if (hoja.width !== ancho * animacion.cuadros || hoja.height !== alto * FILAS) throw new Error(`La hoja ${animacion.hoja} de ${ficha.id} tendría que medir ${ancho * animacion.cuadros}×${alto * FILAS}`);
     const cortar = (cual: Texture): Texture[] => Array.from({ length: FILAS * animacion.cuadros }, (_, i) => new Texture({ source: cual.source, frame: new Rectangle(i % animacion.cuadros * ancho, Math.floor(i / animacion.cuadros) * alto, ancho, alto) }));
-    return [nombre as NombreAnimacion, { cuadros: animacion.cuadros, ancla, dibujos: cortar(hoja) }];
+    return [nombre as NombreAnimacion, { cuadros: animacion.cuadros, ancla, dibujos: cortar(hoja), siluetas: cortar(blanquear(hoja)) }];
   }));
   const de = (nombre: NombreAnimacion) => hojas.get(nombre)!;
   return {
     cuadro: (nombre, fila, cual) => de(nombre).dibujos[fila * de(nombre).cuadros + cual]!,
+    silueta: (nombre, fila, cual) => de(nombre).siluetas[fila * de(nombre).cuadros + cual]!,
     ancla: (nombre) => de(nombre).ancla,
   };
+}
+
+function blanquear(hoja: Texture): Texture {
+  const lienzo = document.createElement('canvas'); lienzo.width = hoja.width; lienzo.height = hoja.height;
+  const contexto = lienzo.getContext('2d')!;
+  contexto.drawImage(hoja.source.resource as CanvasImageSource, 0, 0);
+  contexto.globalCompositeOperation = 'source-in'; contexto.fillStyle = '#ffffff'; contexto.fillRect(0, 0, lienzo.width, lienzo.height);
+  const textura = Texture.from(lienzo); textura.source.scaleMode = 'nearest';
+  return textura;
 }
