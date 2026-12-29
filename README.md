@@ -33,6 +33,7 @@ Hace falta Node 22 o más nuevo.
 - **Líquidos:** el agua profunda corta el paso y el aceite te frena.
 - **Caminos:** hacés clic y el personaje llega solo. Las patrullas usan lo mismo.
 - **Controles:** teclado, ratón, mando y pantalla táctil.
+- **Mapas grandes:** sólo se prepara lo que está cerca de la cámara.
 
 ## Controles
 
@@ -55,6 +56,7 @@ Se abren con `?mapa=<id>`.
 | `siluetas` | Paredes y objetos altos que tapan |
 | `piletas` | Agua profunda y aceite |
 | `laberinto` | Tres patrullas que buscan su camino |
+| `pista-grande` | 96×96 celdas y 520 objetos |
 
 ## Comandos
 
@@ -65,3 +67,4 @@ Se abren con `?mapa=<id>`.
 | `npm run pruebas` | Corre las pruebas |
 | `npm run validar` | Revisa packs y mapas |
 | `npm run capturas` | Saca las fotos de `docs/capturas/`; la primera vez pide `npx playwright install chromium` |
+| `npm run banco` | Mide cuánto tardan las reglas en el mapa más grande |

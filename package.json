@@ -14,7 +14,8 @@
     "tipos": "tsc",
     "pruebas": "vitest run",
     "validar": "tsx herramientas/validar.ts",
-    "capturas": "tsx herramientas/capturas.ts"
+    "capturas": "tsx herramientas/capturas.ts",
+    "banco": "tsx herramientas/banco.ts"
   },
   "dependencies": {
     "pixi.js": "8.24.0",

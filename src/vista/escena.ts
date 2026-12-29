@@ -22,9 +22,15 @@ import { crearVestidor } from './vestidor';
 /** Segundos que dura un paso de las reglas. */
 const PASO = 1 / 60;
 
+export interface Medidas {
+  cuadros: number; reglasMs: number; vistaMs: number; dibujos: number;
+  zonas: string; megas: number;
+}
+
 export interface EscenaViva {
   readonly pantalla: Pantalla;
   readonly jugador: Actor;
+  readonly medidas: Medidas;
   siluetas: boolean;
   destruir(): void;
 }
@@ -41,7 +47,7 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
   });
 
   const vestidor = crearVestidor(arte, escena);
-  const terreno = new Terreno(mundo, vestidor);
+  const terreno = new Terreno(mundo, aplicacion.renderer, vestidor);
   for (const bloque of escena.bloques) terreno.registrar(bloque);
   const cubo = textura(`terreno/${pack.bloques.find(({ direccion }) => !direccion)!.imagen}`), obstaculos: Obstaculo[] = [];
   const taparCon = (x: number, y: number, z: number, visible: boolean): Obstaculo => {
@@ -49,10 +55,12 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
     obstaculos.push(uno); return uno;
   };
   for (const { x, y, z } of escena.bloques) taparCon(x, y, z, true);
+  const recortables: { sprite: Sprite; x: number; y: number; ancho: number; alto: number }[] = [];
   for (const { ficha, x, y, z } of escena.props) {
     const dibujo = textura(`objetos/${ficha.hoja}`), sprite = new Sprite(dibujo), punto = proyectar(x, y, z), orden = profundidad(x + ficha.huella.ancho - 1, y + ficha.huella.alto - 1, z, CAPAS.props);
     sprite.position.set(punto.x - ficha.ancla.x, punto.y - ficha.ancla.y); sprite.zIndex = orden; mundo.addChild(sprite);
     if (ficha.tapa) obstaculos.push({ x: sprite.x, y: sprite.y, ancho: dibujo.width, alto: dibujo.height, orden, textura: dibujo, techo: z + ficha.alto, visible: true });
+    recortables.push({ sprite, x: sprite.x, y: sprite.y, ancho: dibujo.width, alto: dibujo.height });
   }
   // Se ordena una sola vez: después, cada cosa que se mueve busca su lugar.
   mundo.sortableChildren = true; mundo.sortChildren(); mundo.sortableChildren = false;
@@ -121,21 +129,26 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
     }
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) reloj.pausar(); else reloj.reanudar(); }, { signal });
+  const medidas: Medidas = { cuadros: 0, reglasMs: 0, vistaMs: 0, dibujos: 0, zonas: '', megas: 0 };
   const viva: EscenaViva = {
     pantalla,
     jugador,
+    medidas,
     siluetas: true,
     destruir() {
       control.abort();
       aplicacion.ticker.stop();
       entrada.destruir();
       pantalla.destruir();
+      terreno.liberar();
       aplicacion.destroy(true, { children: true });
     },
   };
   aplicacion.ticker.add(({ deltaMS }) => {
     const { ancho, alto } = pantalla.actual;
+    const inicio = performance.now();
     const mezcla = reloj.avanzar(deltaMS / 1000, paso);
+    const trasReglas = performance.now();
     const mostrar = viva.siluetas;
     for (const actor of actores) actor.dibujar(tiempo, mezcla);
     if (!mostrar) oclusion.ocultar();
@@ -143,6 +156,11 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
     camara.seguir(x, y, z, deltaMS / 1000);
     const { x: minX, y: minY } = camara.esquina(ancho, alto);
     mundo.position.set(-minX, -minY);
+    terreno.acercar(minX, minY, ancho, alto);
+    for (const { sprite, x: px, y: py, ancho: suAncho, alto: suAlto } of recortables) sprite.visible = px < minX + ancho && px + suAncho > minX && py < minY + alto && py + suAlto > minY;
+    const fin = performance.now(), { zonas, total, megas } = terreno.medida;
+    medidas.cuadros++; medidas.reglasMs = trasReglas - inicio; medidas.vistaMs = fin - trasReglas;
+    medidas.dibujos = mundo.children.filter(({ visible }) => visible).length; medidas.zonas = `${zonas}/${total}`; medidas.megas = megas;
   });
   return viva;
 }
