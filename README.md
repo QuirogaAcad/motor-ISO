@@ -5,7 +5,39 @@
   Mundos por bloques, pixel art nítido y packs de arte que se cambian sin tocar el código.
 </p>
 
-<p align="center"><img src="docs/capturas/pista.png" width="100%" alt="La pista de choques"></p>
+<p align="center">
+  <a href="README.en.md">English</a> ·
+  <a href="docs/como-funciona.md">Cómo funciona</a> ·
+  <a href="docs/formato-de-pack.md">Formato de los packs</a>
+</p>
+
+<p align="center"><img src="docs/capturas/choque.gif" width="100%" alt="Un dummy corre por la pista, esquiva y se estrella contra un muro"></p>
+
+El banco de pruebas es una pista de choques y el protagonista, un dummy. Se lleva por delante todo lo que el motor sabe hacer.
+
+### Nadie se pierde atrás de una pared
+
+La silueta se recorta con la forma exacta de lo que está adelante.
+
+<p align="center"><img src="docs/capturas/siluetas.gif" width="100%" alt="El dummy pasa por atrás de unas paredes y se ve su silueta"></p>
+
+### El terreno se viste solo
+
+Ponés un bloque y se acomodan los bordes, las paredes y las sombras de alrededor.
+
+<p align="center"><img src="docs/capturas/construir.gif" width="100%" alt="Aparecen bloques y el terreno se acomoda"></p>
+
+### Día y noche
+
+Cambia el tono de todo el mundo y las lámparas prenden de a una.
+
+<p align="center"><img src="docs/capturas/dia.gif" width="100%" alt="La tarde se hace noche y se prenden las lámparas"></p>
+
+### Líquidos con cuerpo
+
+El agua profunda corta el paso. En el aceite se camina hundido y despacio.
+
+<p align="center"><img src="docs/capturas/aceite.gif" width="100%" alt="El dummy cruza un charco de aceite"></p>
 
 ## Empezar
 
@@ -62,6 +94,36 @@ Se eligen desde el panel o con `?mapa=<id>`.
 | `pista-grande` | 96×96 celdas y 520 objetos |
 | `turno-noche` | Lámparas y cambio de hora |
 
+## Usarlo en un juego
+
+```ts
+import { abrirEscena, cargarPack, esquemaMapa } from './src';
+
+const arte = await cargarPack('pruebas');
+const mapa = esquemaMapa.parse(await (await fetch('/mapas/mi-mapa.json')).json());
+const escena = await abrirEscena(document.querySelector('#escena')!, mapa, arte);
+escena.hora = 21;
+```
+
+## Packs de arte
+
+<p align="center"><img src="docs/capturas/pack.png" width="100%" alt="Las piezas del pack de pruebas: dummy, objetos, pisos, paredes y escaleras"></p>
+
+El código no trae ningún dibujo. Todo lo que se ve sale de una carpeta en `public/packs/`, y cambiarla cambia el juego entero:
+
+```
+public/packs/<id>/
+  pack.json        bloques, pisos, objetos y personajes
+  terreno/         pisos, paredes, bordes, sombras, escaleras
+  objetos/         un PNG por objeto
+  personajes/      una hoja por animación, en ocho direcciones
+```
+
+1. Copiá `public/packs/pruebas` con otro nombre.
+2. Cambiá las hojas. Las medidas están en [docs/formato-de-pack.md](docs/formato-de-pack.md).
+3. Corré `npm run validar`: avisa qué falta y qué no mide lo que tiene que medir.
+4. Abrí `?pack=<id>`.
+
 ## Comandos
 
 | Comando | Para qué |
@@ -72,3 +134,14 @@ Se eligen desde el panel o con `?mapa=<id>`.
 | `npm run validar` | Revisa packs y mapas |
 | `npm run capturas` | Saca las fotos de `docs/capturas/`; la primera vez pide `npx playwright install chromium` |
 | `npm run banco` | Mide cuánto tardan las reglas en el mapa más grande |
+
+## Cómo está ordenado
+
+`src/mundo` y `src/reglas` no saben nada de pantallas: se prueban solos. `src/entrada` junta los controles, `src/vista` dibuja y `src/demo` es el banco de pruebas. Más en [docs/como-funciona.md](docs/como-funciona.md).
+
+## Licencia
+
+- **Código:** [MIT](LICENSE).
+- **Arte del pack de pruebas, con el dummy incluido:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Se puede usar y modificar, también en juegos que se venden, nombrando a **Gabo, de motor-ISO**.
+
+Otros packs pueden tener su propia licencia.
