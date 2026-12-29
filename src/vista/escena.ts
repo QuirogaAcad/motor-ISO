@@ -48,6 +48,7 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
   const ficha = pack.personajes[0]!, reglas: TerrenoReglas = { chunk: escena.mundo, tipos: tiposDe(pack), props: escena.props };
   const apoyar = (x: number, y: number): { x: number; y: number; z: number } => ({ x, y, z: superficieInferior(reglas.chunk, reglas.tipos, x, y, 60) ?? 2 });
   const jugador = crearActor(mundo, reglas, crearPersonaje(apoyar(...mapa.inicio)), ficha, cortarPersonaje(arte, ficha)
+    , CONTROL
   );
   const actores = [jugador], intencion = crearIntencion();
   const entrada = crearEntrada();
@@ -62,7 +63,9 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
     tiempo += PASO;
     const { personaje: yo } = jugador;
     entrada.leer(intencion);
+    const golpes = yo.golpes;
     pasoPersonaje(reglas, yo, intencion, PASO, CONTROL);
+    if (yo.golpes > golpes) camara.sacudir();
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) reloj.pausar(); else reloj.reanudar(); }, { signal });
   const viva: EscenaViva = {

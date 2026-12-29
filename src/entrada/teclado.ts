@@ -2,11 +2,13 @@
 export interface Pedido {
   x: number; y: number;
   saltar: boolean;
+  esquivar: boolean;
 }
 
 const IZQUIERDA = ['KeyA', 'ArrowLeft'], DERECHA = ['KeyD', 'ArrowRight'], ARRIBA = ['KeyW', 'ArrowUp'], ABAJO = ['KeyS', 'ArrowDown'];
 const SALTAR = ['Space'];
-const USADAS = new Set([...IZQUIERDA, ...DERECHA, ...ARRIBA, ...ABAJO, ...SALTAR]);
+const ESQUIVAR = ['ShiftLeft', 'ShiftRight', 'KeyK'];
+const USADAS = new Set([...IZQUIERDA, ...DERECHA, ...ARRIBA, ...ABAJO, ...SALTAR, ...ESQUIVAR]);
 
 export interface Teclado { /** Escribe el pedido de este paso. */ leer(pedido: Pedido): void; destruir(): void }
 
@@ -26,6 +28,7 @@ export function crearTeclado(): Teclado {
     leer(pedido) {
       pedido.x = alguna(DERECHA) - alguna(IZQUIERDA); pedido.y = alguna(ABAJO) - alguna(ARRIBA);
       pedido.saltar = alguna(SALTAR, nuevas) > 0;
+      pedido.esquivar = alguna(ESQUIVAR, nuevas) > 0;
       nuevas.clear();
     },
     destruir() { control.abort(); },

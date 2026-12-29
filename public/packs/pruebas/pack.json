@@ -201,6 +201,26 @@
             "alto": 128,
             "ancla": { "x": 64, "y": 104 }
           }
+        },
+        "esquivar": {
+          "hoja": "esquivar.png",
+          "cuadros": 4,
+          "fps": 14,
+          "marco": {
+            "ancho": 128,
+            "alto": 128,
+            "ancla": { "x": 64, "y": 104 }
+          }
+        },
+        "chocar": {
+          "hoja": "chocar.png",
+          "cuadros": 4,
+          "fps": 7,
+          "marco": {
+            "ancho": 128,
+            "alto": 128,
+            "ancla": { "x": 64, "y": 104 }
+          }
         }
       }
     }

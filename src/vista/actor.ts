@@ -1,5 +1,6 @@
 import { Graphics, Sprite, type Container } from 'pixi.js';
 import { superficieInferior } from '../mundo/superficies';
+import type { Control } from '../reglas/control';
 import type { FichaPersonaje } from '../reglas/ficha';
 import { alturaVisible, type Personaje, type Terreno } from '../reglas/personaje';
 import { elegirPose, filaDe, type CuadrosPersonaje } from './dibujo-personaje';
@@ -22,11 +23,14 @@ export interface Actor {
 
 /** Un personaje en pantalla: su dibujo, su sombra y lo que lo rodea. */
 export function crearActor(mundo: Container, terreno: Terreno, personaje: Personaje, ficha: FichaPersonaje, cuadros: CuadrosPersonaje
+  , control: Control
 ): Actor {
   const sprite = new Sprite(cuadros.cuadro('quieto', 0, 0)), sombra = new Graphics().ellipse(0, 0, 15, 7).fill({ color: 0x14161c, alpha: 0.4 });
   mundo.addChild(sombra, sprite);
   const antes = { x: personaje.x, y: personaje.y, z: personaje.z }, visto = { ...antes }, punto = { x: 0, y: 0 };
   let suave = personaje.z;
+  /** Estrellas que giran sobre la cabeza después de un golpe. */
+  const estrellas = Array.from({ length: 3 }, () => { const una = new Graphics().rect(-1, -3, 2, 6).rect(-3, -1, 6, 2).fill(0xffd21f); una.visible = false; mundo.addChild(una); return una; });
   return {
     personaje, visto,
     recordar() { antes.x = personaje.x; antes.y = personaje.y; antes.z = personaje.z; },
@@ -37,7 +41,7 @@ export function crearActor(mundo: Container, terreno: Terreno, personaje: Person
       if (Math.abs(suave - altura) < 0.02) suave = altura;
       visto.z = suave;
       proyectar(visto.x, visto.y, visto.z, punto);
-      const { nombre, cuadro } = elegirPose(personaje, ficha, tiempo), fila = filaDe(personaje.direccion), ancla = cuadros.ancla(nombre);
+      const { nombre, cuadro } = elegirPose(personaje, ficha, tiempo, { esquiva: control.pasosEsquiva, choque: control.pasosChoque }), fila = filaDe(personaje.direccion), ancla = cuadros.ancla(nombre);
       sprite.texture = cuadros.cuadro(nombre, fila, cuadro);
       sprite.position.set(Math.round(punto.x) - ancla.x, Math.round(punto.y) - ancla.y);
       sprite.zIndex = ordenEntidad(visto.x, visto.y, personaje.z, crearTapa(terreno.chunk, terreno.tipos, personaje.z));
@@ -50,6 +54,11 @@ export function crearActor(mundo: Container, terreno: Terreno, personaje: Person
         sombra.scale.set(Math.max(0.5, 1 - (visto.z - piso) * 0.08));
       }
       ordenarMovil(mundo, sombra); ordenarMovil(mundo, sprite);
+      const mareado = personaje.choque.restantes > 0; proyectar(visto.x, visto.y, visto.z, punto);
+      estrellas.forEach((una, i) => {
+        una.visible = mareado; if (!mareado) return;
+        const giro = tiempo * 7 + i * Math.PI * 2 / 3; una.position.set(Math.round(punto.x + Math.cos(giro) * 16), Math.round(punto.y - 66 + Math.sin(giro) * 6)); una.zIndex = sprite.zIndex + 0.002; ordenarMovil(mundo, una);
+      });
     },
   };
 }

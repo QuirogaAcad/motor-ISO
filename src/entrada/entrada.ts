@@ -12,12 +12,13 @@ export interface Entrada { /** Escribe lo que se pidió desde el paso anterior. 
 /** Junta todo lo que puede manejar al personaje. */
 export function crearEntrada(
 ): Entrada {
-  const teclado = crearTeclado(), pedido: Pedido = { x: 0, y: 0, saltar: false };
+  const teclado = crearTeclado(), pedido: Pedido = { x: 0, y: 0, saltar: false, esquivar: false };
   return {
     leer(intencion) {
       teclado.leer(pedido);
       aMundo(pedido.x, pedido.y, intencion);
       intencion.saltar = pedido.saltar;
+      intencion.esquivar = pedido.esquivar;
     },
     destruir() {
       teclado.destruir();

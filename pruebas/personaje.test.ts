@@ -13,6 +13,7 @@ const terrenoDe = (alturas: string[], mas: object = {}): Terreno => {
 function hacer(terreno: Terreno, p: Personaje, pedido: Partial<Intencion>, pasos: number): Personaje {
   for (let i = 0; i < pasos; i++) pasoPersonaje(terreno, p, { ...crearIntencion(), moverX: pedido.moverX ?? 0, moverY: pedido.moverY ?? 0
     , saltar: i === 0 && Boolean(pedido.saltar)
+    , esquivar: i === 0 && Boolean(pedido.esquivar)
   }, 1 / 60, CONTROL);
   return p;
 }
@@ -31,10 +32,27 @@ describe('personaje', () => {
   it('al pasar un borde cae hasta el piso de abajo', () => {
     const p = hacer(terrenoDe(['2211']), crearPersonaje({ x: 0, y: 0, z: 4 }), { moverX: 1 }, 60);
     expect(p).toMatchObject({ z: 2, enSuelo: true }); expect(p.x).toBeGreaterThan(2);
+    expect(p.golpes).toBe(0);
   });
   it('sobre una escalera la altura que se ve cambia de a poco', () => {
     const terreno = terrenoDe(['122'], { escaleras: [{ x: 1, y: 0, hacia: 'este' }] }), ver = (x: number): number => alturaVisible(terreno, { x, y: 0, z: 4, enSuelo: true });
     expect([ver(0.5), ver(1), ver(1.5), ver(2)]).toEqual([2, 3, 4, 4]);
+  });
+  it('la esquiva recorre lo suyo en campo abierto', () => {
+    const p = hacer(llano, crearPersonaje({ x: 1, y: 2, z: 2 }), { moverX: 1, esquivar: true }, 1);
+    hacer(llano, p, {}, CONTROL.pasosEsquiva - 1); expect(p.x).toBeCloseTo(1 + CONTROL.alcanceEsquiva); expect(p.golpes).toBe(0); expect(p.esquiva.restantes).toBe(0);
+  });
+  it('contra una pared termina en golpe, rebota y se recupera', () => {
+    const terreno = terrenoDe(['1112']), p = crearPersonaje({ x: 1, y: 0, z: 2 });
+    hacer(terreno, p, { moverX: 1, esquivar: true }, CONTROL.pasosEsquiva); expect(p.golpes).toBe(1); expect(p.x).toBeLessThan(2);
+    hacer(terreno, p, {}, CONTROL.pasosChoque); expect(p.choque.restantes).toBe(0); expect(p.golpes).toBe(1);
+  });
+  it('cruza un hueco de una celda y frena antes de uno más ancho', () => {
+    expect(hacer(terrenoDe(['11011']), crearPersonaje({ x: 1, y: 0, z: 2 }), { moverX: 1, esquivar: true }, 20).x).toBeGreaterThan(3 - 1e-6);
+    const p = hacer(terrenoDe(['1100111']), crearPersonaje({ x: 0.5, y: 0, z: 2 }), { moverX: 1, esquivar: true }, 20); expect(p.x).toBeLessThanOrEqual(1); expect(p.golpes).toBe(0);
+  });
+  it('una caída de cuatro bloques duele', () => {
+    expect(hacer(terrenoDe(['5511']), crearPersonaje({ x: 0, y: 0, z: 10 }), { moverX: 1 }, 90)).toMatchObject({ z: 2, golpes: 1 });
   });
   it('las mismas intenciones siempre terminan igual', () => {
     const correr = (): Personaje => { const p = crearPersonaje({ x: 1, y: 2, z: 2 }); for (let i = 0; i < 300; i++) pasoPersonaje(llano, p, { ...crearIntencion(), moverX: Math.sin(i / 20), moverY: Math.cos(i / 13), saltar: i % 50 === 0 }, 1 / 60, CONTROL); return p; };

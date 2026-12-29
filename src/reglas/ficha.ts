@@ -17,6 +17,7 @@ export const fichaPersonaje = z.object({
   animaciones: z.object({
     quieto: animacion, caminar: animacion,
     saltar: animacion.optional(),
+    esquivar: animacion.optional(), chocar: animacion.optional(),
   }).strict(),
 }).strict();
 export type FichaPersonaje = z.infer<typeof fichaPersonaje>;

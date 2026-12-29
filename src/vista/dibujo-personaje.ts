@@ -12,7 +12,13 @@ const FILAS = 8;
 export const filaDe = (direccion: number): number => (direccion + 7) % FILAS;
 
 /** Qué animación y qué cuadro toca según lo que está haciendo. */
-export function elegirPose(p: Personaje, { animaciones }: FichaPersonaje, tiempo: number): { nombre: NombreAnimacion; cuadro: number } {
+export function elegirPose(p: Personaje, { animaciones }: FichaPersonaje, tiempo: number, pasos: { esquiva: number; choque: number }): { nombre: NombreAnimacion; cuadro: number } {
+  /** Reparte los cuadros en lo que dura la acción. */
+  const avance = (nombre: 'chocar' | 'esquivar', restantes: number, total: number): { nombre: NombreAnimacion; cuadro: number } | null => {
+    const hoja = animaciones[nombre]; return hoja ? { nombre, cuadro: Math.max(0, Math.min(hoja.cuadros - 1, Math.floor((1 - restantes / total) * hoja.cuadros))) } : null;
+  };
+  const accion = p.choque.restantes > 0 ? avance('chocar', p.choque.restantes, pasos.choque) : p.esquiva.restantes > 0 ? avance('esquivar', p.esquiva.restantes, pasos.esquiva) : null;
+  if (accion) return accion;
   if (!p.enSuelo && animaciones.saltar) return { nombre: 'saltar', cuadro: Math.min(animaciones.saltar.cuadros - 1, p.velocidadZ > 9 ? 0 : p.velocidadZ > 3 ? 1 : p.velocidadZ > -5 ? 2 : 3) };
   const nombre = p.camina ? 'caminar' : 'quieto', { fps, cuadros } = animaciones[nombre];
   return { nombre, cuadro: Math.floor(tiempo * fps) % cuadros };
