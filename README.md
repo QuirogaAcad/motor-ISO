@@ -1,19 +1,34 @@
+<p align="center"><img src="docs/capturas/letrero.gif" width="100%" alt="El nombre motor-ISO se construye bloque por bloque mientras los dummies corren alrededor"></p>
+
 <h1 align="center">motor-ISO</h1>
 
 <p align="center">
-  Motor isométrico 2.5D para el navegador.<br>
-  Mundos por bloques, pixel art nítido y packs de arte que se cambian sin tocar el código.
+  <b>Hacé juegos isométricos que corren en el navegador.</b><br>
+  Mundos de bloques, pixel art nítido y arte que se cambia sin tocar el código.
 </p>
 
 <p align="center">
-  <a href="README.en.md">English</a> ·
-  <a href="docs/como-funciona.md">Cómo funciona</a> ·
-  <a href="docs/formato-de-pack.md">Formato de los packs</a>
+  <a href="https://github.com/QuirogaAcad/motor-ISO/actions/workflows/pruebas.yml"><img src="https://github.com/QuirogaAcad/motor-ISO/actions/workflows/pruebas.yml/badge.svg" alt="Pruebas"></a>
+  <img src="https://img.shields.io/badge/TypeScript-1b2130?logo=typescript&logoColor=ffc527" alt="TypeScript">
+  <img src="https://img.shields.io/badge/PixiJS_8-1b2130" alt="PixiJS 8">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/código-MIT-ffc527?labelColor=1b2130" alt="Código MIT"></a>
 </p>
 
-<p align="center"><img src="docs/capturas/choque.gif" width="100%" alt="Un dummy corre por la pista, esquiva y se estrella contra un muro"></p>
+<p align="center">
+  <a href="#empezar"><b>Empezar</b></a> ·
+  <a href="#qué-hace">Qué hace</a> ·
+  <a href="#packs-de-arte">Packs de arte</a> ·
+  <a href="docs/como-funciona.md">Cómo funciona</a> ·
+  <a href="README.en.md">English</a>
+</p>
 
-El banco de pruebas es una pista de choques y el protagonista, un dummy. Se lleva por delante todo lo que el motor sabe hacer.
+El letrero de arriba es un mapa más: lo dibuja el motor, y se puede caminar por arriba y desarmarlo.
+
+## Se prueba a los golpes
+
+Como en toda pista de choques, el que pone la cara es un dummy. Corre, salta, esquiva y se levanta para la próxima.
+
+<p align="center"><img src="docs/capturas/choque.gif" width="100%" alt="Un dummy corre por la pista, esquiva y se estrella contra un muro"></p>
 
 ### Nadie se pierde atrás de una pared
 
@@ -42,11 +57,13 @@ El agua profunda corta el paso. En el aceite se camina hundido y despacio.
 ## Empezar
 
 ```bash
+git clone https://github.com/QuirogaAcad/motor-ISO.git
+cd motor-ISO
 npm install
 npm run dev
 ```
 
-Hace falta Node 22 o más nuevo.
+Hace falta Node 22 o más nuevo. Se abre la pista de choques: movete con WASD, saltá con Espacio y esquivá con Shift.
 
 ## Qué hace
 
@@ -87,6 +104,7 @@ Se eligen desde el panel o con `?mapa=<id>`.
 | Mapa | Qué se prueba |
 | --- | --- |
 | `pista` | Un poco de todo |
+| `letrero` | El nombre del motor, hecho con bloques |
 | `escaleras` | Subidas hacia los cuatro lados, saltos y una caída que duele |
 | `siluetas` | Paredes y objetos altos que tapan |
 | `piletas` | Agua profunda y aceite |
@@ -138,6 +156,12 @@ public/packs/<id>/
 ## Cómo está ordenado
 
 `src/mundo` y `src/reglas` no saben nada de pantallas: se prueban solos. `src/entrada` junta los controles, `src/vista` dibuja y `src/demo` es el banco de pruebas. Más en [docs/como-funciona.md](docs/como-funciona.md).
+
+## Sumarse
+
+¿Encontraste un error, tenés una idea o hiciste un pack? Contalo en [Issues](https://github.com/QuirogaAcad/motor-ISO/issues). Si armás un juego con el motor, también: dan ganas de verlo.
+
+Y si te gustó, una ⭐ ayuda a que lo encuentre más gente.
 
 ## Licencia
 
