@@ -34,6 +34,7 @@ Hace falta Node 22 o más nuevo.
 - **Caminos:** hacés clic y el personaje llega solo. Las patrullas usan lo mismo.
 - **Controles:** teclado, ratón, mando y pantalla táctil.
 - **Mapas grandes:** sólo se prepara lo que está cerca de la cámara.
+- **Terreno editable:** se ponen y se sacan bloques mientras se juega.
 
 ## Controles
 

@@ -53,6 +53,12 @@ export class Terreno {
     return { zonas: listas.length, total: this.lista.length, megas: listas.flatMap(({ paginas }) => paginas).reduce((suma, { width, height }) => suma + width * height * 4, 0) / 1048576 };
   }
 
+  /** Vuelve a hornear alrededor de una celda que cambió: también cambian los bordes y las sombras de sus vecinas. */
+  rehacer(x: number, y: number): void {
+    const cuales = new Set([[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => `${Math.floor((x + dx!) / LADO_ZONA)},${Math.floor((y + dy!) / LADO_ZONA)}`));
+    for (const cual of cuales) { const zona = this.zonas.get(cual); if (zona?.horneada) { this.soltar(zona); this.hornear(zona); } }
+  }
+
   private hornear(zona: Zona): void {
     const llenas = [...zona.franjas.values()].flatMap((franja) => {
       const contenedor = new Container();

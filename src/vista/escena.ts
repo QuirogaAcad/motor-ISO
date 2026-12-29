@@ -1,7 +1,7 @@
 import { Application, Container, Graphics, Sprite } from 'pixi.js';
 import { crearRelojFijo, type RelojFijo } from '../entrada/reloj';
 import { crearEntrada } from '../entrada/entrada';
-import { crearEscena, type Mapa } from '../mundo/mapa';
+import { crearEscena, nivelDe, type Mapa } from '../mundo/mapa';
 import { tiposDe } from '../mundo/pack';
 import { buscarCamino, type Transicion } from '../mundo/rutas';
 import { superficieInferior } from '../mundo/superficies';
@@ -21,6 +21,8 @@ import { crearVestidor } from './vestidor';
 
 /** Segundos que dura un paso de las reglas. */
 const PASO = 1 / 60;
+/** Lo más alto que se puede construir, en niveles. */
+const NIVEL_MAXIMO = 6;
 
 export interface Medidas {
   cuadros: number; reglasMs: number; vistaMs: number; dibujos: number;
@@ -31,6 +33,10 @@ export interface EscenaViva {
   readonly pantalla: Pantalla;
   readonly jugador: Actor;
   readonly medidas: Medidas;
+  /** Con `true`, un clic pone un bloque y el otro botón lo saca. */
+  construir: boolean;
+  /** Pone o saca el bloque de arriba de una celda. Devuelve si se pudo. */
+  cambiar(x: number, y: number, pone: boolean): boolean;
   siluetas: boolean;
   destruir(): void;
 }
@@ -54,7 +60,9 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
     const punto = proyectar(x, y, z + 2), uno = { x: punto.x - MEDIO_ANCHO, y: punto.y - MEDIO_ALTO, ancho: cubo.width, alto: cubo.height, orden: profundidad(x, y, z, CAPAS.terreno), textura: cubo, techo: z + 2, visible };
     obstaculos.push(uno); return uno;
   };
-  for (const { x, y, z } of escena.bloques) taparCon(x, y, z, true);
+  const lugares = new Map(escena.bloques.map(({ x, y, z }) => [`${x},${y},${z}`, taparCon(x, y, z, true)]));
+  // También se anotan los lugares vacíos de arriba: ahí se puede construir.
+  mapa.alturas.forEach((fila, y) => { for (let x = 0; x < fila.length; x++) for (let nivel = nivelDe(mapa, x, y); nivel > 0 && nivel < NIVEL_MAXIMO; nivel++) { terreno.registrar({ x, y, z: nivel * 2 }); lugares.set(`${x},${y},${nivel * 2}`, taparCon(x, y, nivel * 2, false)); } });
   const recortables: { sprite: Sprite; x: number; y: number; ancho: number; alto: number }[] = [];
   for (const { ficha, x, y, z } of escena.props) {
     const dibujo = textura(`objetos/${ficha.hoja}`), sprite = new Sprite(dibujo), punto = proyectar(x, y, z), orden = profundidad(x + ficha.huella.ancho - 1, y + ficha.huella.alto - 1, z, CAPAS.props);
@@ -98,6 +106,7 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
   aplicacion.canvas.addEventListener('pointerdown', (evento) => {
     if (evento.pointerType === 'touch') return;
     const celda = tocada(evento); if (!celda) return;
+    if (viva.construir) { viva.cambiar(celda.x, celda.y, evento.button === 0); return; }
     caminata = caminar(jugador, celda); marca.visible = caminata !== null;
     if (caminata) { const punto = proyectar(celda.x, celda.y, celda.z); marca.position.set(punto.x, punto.y); }
   }, { signal });
@@ -135,6 +144,19 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
     jugador,
     medidas,
     siluetas: true,
+    construir: false,
+    cambiar(x, y, pone) {
+      if (!escena.mundo.contiene(x, y) || escena.liquida(x, y) || escena.props.some((prop) => x >= prop.x && x < prop.x + prop.ficha.huella.ancho && y >= prop.y && y < prop.y + prop.ficha.huella.alto)) return false;
+      // Nadie puede quedar metido adentro de un bloque ni sin piso.
+      if (actores.some(({ personaje: p }) => Math.abs(p.x - x) < 1 && Math.abs(p.y - y) < 1)) return false;
+      let nivel = 0; while (nivel < NIVEL_MAXIMO && escena.mundo.obtener(x, y, nivel * 2)) nivel++;
+      const arriba = escena.mundo.obtener(x, y, Math.max(0, nivel - 1) * 2), z = (pone ? nivel : nivel - 1) * 2, lugar = lugares.get(`${x},${y},${z}`);
+      if (!lugar || nivel === 0 || (pone ? nivel >= NIVEL_MAXIMO || reglas.tipos[arriba]?.direccion : nivel <= 1)) return false;
+      const id = pone ? pack.bloques.find(({ nombre }) => nombre === (nivel + 1 >= mapa.bloques.altaDesde ? mapa.bloques.alta : mapa.bloques.base))!.id : 0;
+      escena.mundo.colocar(x, y, z, id); escena.mundo.colocar(x, y, z + 1, id);
+      lugar.visible = pone; terreno.rehacer(x, y);
+      return true;
+    },
     destruir() {
       control.abort();
       aplicacion.ticker.stop();
