@@ -40,5 +40,147 @@
       "#f4f6fa",
       "#ffffff"
     ]
-  }
+  },
+  "objetos": [
+    {
+      "id": "arbol-carton",
+      "hoja": "arbol-carton.png",
+      "tamano": { "ancho": 53, "alto": 88 },
+      "ancla": { "x": 27, "y": 79 },
+      "huella": { "ancho": 1, "alto": 1 },
+      "alto": 5,
+      "solido": true,
+      "tapa": true
+    },
+    {
+      "id": "arbusto-carton",
+      "hoja": "arbusto-carton.png",
+      "tamano": { "ancho": 59, "alto": 48 },
+      "ancla": { "x": 16, "y": 39 },
+      "huella": { "ancho": 1, "alto": 1 },
+      "alto": 3,
+      "solido": true,
+      "tapa": false
+    },
+    {
+      "id": "barrera",
+      "hoja": "barrera.png",
+      "tamano": { "ancho": 65, "alto": 55 },
+      "ancla": { "x": 19, "y": 44 },
+      "huella": { "ancho": 1, "alto": 1 },
+      "alto": 3,
+      "solido": true,
+      "tapa": true
+    },
+    {
+      "id": "barril",
+      "hoja": "barril.png",
+      "tamano": { "ancho": 35, "alto": 60 },
+      "ancla": { "x": 17, "y": 50 },
+      "huella": { "ancho": 1, "alto": 1 },
+      "alto": 4,
+      "solido": true,
+      "tapa": true
+    },
+    {
+      "id": "caja",
+      "hoja": "caja.png",
+      "tamano": { "ancho": 55, "alto": 58 },
+      "ancla": { "x": 20, "y": 47 },
+      "huella": { "ancho": 1, "alto": 1 },
+      "alto": 4,
+      "solido": true,
+      "tapa": true
+    },
+    {
+      "id": "camara",
+      "hoja": "camara.png",
+      "tamano": { "ancho": 42, "alto": 83 },
+      "ancla": { "x": 21, "y": 71 },
+      "huella": { "ancho": 1, "alto": 1 },
+      "alto": 6,
+      "solido": true,
+      "tapa": false
+    },
+    {
+      "id": "columna",
+      "hoja": "columna.png",
+      "tamano": { "ancho": 50, "alto": 86 },
+      "ancla": { "x": 24, "y": 72 },
+      "huella": { "ancho": 1, "alto": 1 },
+      "alto": 8,
+      "solido": true,
+      "tapa": true
+    },
+    {
+      "id": "cono",
+      "hoja": "cono.png",
+      "tamano": { "ancho": 37, "alto": 45 },
+      "ancla": { "x": 18, "y": 36 },
+      "huella": { "ancho": 1, "alto": 1 },
+      "alto": 3,
+      "solido": true,
+      "tapa": false
+    },
+    {
+      "id": "dummy-sentado",
+      "hoja": "dummy-sentado.png",
+      "tamano": { "ancho": 53, "alto": 80 },
+      "ancla": { "x": 25, "y": 66 },
+      "huella": { "ancho": 1, "alto": 1 },
+      "alto": 4,
+      "solido": false,
+      "tapa": false
+    },
+    {
+      "id": "muro-impacto",
+      "hoja": "muro-impacto.png",
+      "tamano": { "ancho": 83, "alto": 98 },
+      "ancla": { "x": 23, "y": 85 },
+      "huella": { "ancho": 1, "alto": 1 },
+      "alto": 6,
+      "solido": true,
+      "tapa": true
+    },
+    {
+      "id": "pila-neumaticos",
+      "hoja": "pila-neumaticos.png",
+      "tamano": { "ancho": 45, "alto": 60 },
+      "ancla": { "x": 22, "y": 48 },
+      "huella": { "ancho": 1, "alto": 1 },
+      "alto": 4,
+      "solido": true,
+      "tapa": true
+    },
+    {
+      "id": "poste-luz",
+      "hoja": "poste-luz.png",
+      "tamano": { "ancho": 57, "alto": 112 },
+      "ancla": { "x": 31, "y": 103 },
+      "huella": { "ancho": 1, "alto": 1 },
+      "alto": 7,
+      "solido": true,
+      "tapa": false
+    },
+    {
+      "id": "resorte",
+      "hoja": "resorte.png",
+      "tamano": { "ancho": 33, "alto": 58 },
+      "ancla": { "x": 17, "y": 49 },
+      "huella": { "ancho": 1, "alto": 1 },
+      "alto": 4,
+      "solido": false,
+      "tapa": false
+    },
+    {
+      "id": "senal",
+      "hoja": "senal.png",
+      "tamano": { "ancho": 49, "alto": 70 },
+      "ancla": { "x": 10, "y": 63 },
+      "huella": { "ancho": 1, "alto": 1 },
+      "alto": 5,
+      "solido": true,
+      "tapa": false
+    }
+  ]
 }

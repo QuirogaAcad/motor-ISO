@@ -20,6 +20,7 @@ describe('mapas', () => {
     expect(() => mapaDe(['01'])).toThrow(/inicio/);
     expect(() => mapaDe(['11'], { escaleras: [{ x: 1, y: 0, hacia: 'este' }] })).toThrow(/escalera/);
     expect(() => crearEscena(mapaDe(['1'], { bloques: { base: 'queso', alta: 'panel', altaDesde: 3 } }), pack)).toThrow(/queso/);
+    expect(() => mapaDe(['1'], { objetos: [['cono', 4, 4]] })).toThrow(/cono/);
   });
   it('la pista de choques se puede armar', () => { expect(crearEscena(leerMapa('pista'), pack).bloques.length).toBeGreaterThan(400); });
 });

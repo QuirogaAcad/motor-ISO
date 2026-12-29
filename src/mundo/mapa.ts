@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { ANCHO_CHUNK, Chunk } from './chunk';
 import { MundoChunks } from './mundo-chunks';
 import type { Pack } from './pack';
+import { indexarProps, type PropUbicado } from './props';
 
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), entero = z.number().int().nonnegative(), celda = z.tuple([entero, entero]);
 /** Lado máximo de un mapa, en celdas. */
@@ -20,6 +21,7 @@ export const esquemaMapa = z.object({
   escaleras: z.array(z.object({ x: entero, y: entero, hacia: z.enum(['norte', 'sur', 'este', 'oeste']) }).strict()).default([]),
   /** Pisos pintados por esquina: una fila y una columna más que las alturas. `.` deja el piso de base. */
   pisos: z.object({ leyenda: z.record(z.string().length(1), id), esquinas: z.array(z.string()) }).strict().optional(),
+  objetos: z.array(z.tuple([id, entero, entero])).default([]),
   inicio: celda,
 }).strict().superRefine((mapa, contexto) => {
   const ancho = mapa.alturas[0]!.length, fondo = mapa.alturas.length, fallar = (message: string): void => { contexto.addIssue({ code: 'custom', message }); };
@@ -28,6 +30,7 @@ export const esquemaMapa = z.object({
   const adentro = (que: string, x: number, y: number): void => { if (nivelDe(mapa, x, y) === 0) fallar(`${que} está fuera del piso (${x}, ${y})`); };
   adentro('El inicio', ...mapa.inicio);
   for (const { x, y } of mapa.escaleras) if (nivelDe(mapa, x, y) < 2) fallar(`La escalera de (${x}, ${y}) necesita al menos dos niveles`);
+  for (const [cual, x, y] of mapa.objetos) adentro(cual, x, y);
 });
 export type Mapa = z.infer<typeof esquemaMapa>;
 
@@ -40,6 +43,7 @@ export interface Escena {
   bloques: BloqueUbicado[];
   /** Piso pintado en una esquina, o `undefined` si es el de base. */
   esquina(x: number, y: number): string | undefined;
+  props: readonly PropUbicado[];
 }
 
 /** Arma el mundo que describe un mapa con las piezas de un pack. */
@@ -60,11 +64,16 @@ export function crearEscena(mapa: Mapa, pack: Pack): Escena {
       bloques.push({ x, y, z: i * 2, id: cual });
     }
   }
+  const props = mapa.objetos.map(([cual, x, y]): PropUbicado => {
+    const ficha = pack.objetos.find((uno) => uno.id === cual); if (!ficha) throw new Error(`El pack ${pack.id} no tiene el objeto ${cual}`);
+    return { ficha, x, y, z: nivelDe(mapa, x, y) * 2 };
+  });
   const { leyenda = {}, esquinas = [] } = mapa.pisos ?? {};
   for (const cual of Object.values(leyenda)) if (!pack.terreno.pisos[cual]) throw new Error(`El pack ${pack.id} no tiene el piso ${cual}`);
   const esquina = (x: number, y: number): string | undefined => { const letra = esquinas[y]?.[x]; return letra === undefined ? undefined : leyenda[letra]; };
   return {
     mundo, bloques,
     esquina,
+    props: indexarProps(props),
   };
 }

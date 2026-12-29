@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { fichaProp } from './props';
 
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), hoja = z.string().regex(/^[a-z0-9-]+\.png$/), color = z.string().regex(/^#[0-9a-f]{6}$/);
 const probabilidad = z.number().min(0).max(1);
@@ -44,6 +45,7 @@ export const esquemaPack = z.object({
   fondo: color,
   bloques: z.array(fichaBloque).min(1),
   terreno: fichaTerreno,
+  objetos: z.array(fichaProp),
 }).strict().superRefine((pack, contexto) => {
   const repetido = (que: string, lista: readonly (string | number)[]): void => { if (new Set(lista).size !== lista.length) contexto.addIssue({ code: 'custom', message: `${que} repetidos` }); };
   repetido('Ids de bloque', pack.bloques.map((uno) => uno.id)); repetido('Nombres de bloque', pack.bloques.map((uno) => uno.nombre));

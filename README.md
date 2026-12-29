@@ -24,6 +24,7 @@ Hace falta Node 22 o más nuevo.
 - **Arte intercambiable:** cada pack es una carpeta. Cambiás la carpeta y cambia el juego.
 - **Terreno que se viste solo:** las paredes, los bordes y las sombras aparecen donde hacen falta.
 - **Pisos con bordes redondeados:** asfalto, colchoneta, agua o aceite, con la forma que quieras.
+- **Objetos:** se chocan, y se dibujan adelante o atrás según dónde estés.
 
 ## Mapas de prueba
 
