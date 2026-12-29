@@ -1,0 +1,26 @@
+{
+  "name": "motor-iso",
+  "version": "0.1.0",
+  "description": "Motor isométrico 2.5D de mundos por bloques, con TypeScript y PixiJS.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "tipos": "tsc",
+    "pruebas": "vitest run"
+  },
+  "dependencies": {
+    "pixi.js": "8.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "5.1.2"
+  }
+}

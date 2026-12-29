@@ -1,0 +1,6 @@
+:root { --amarillo: #f4c430; --tinta: #16181f; --papel: #e9e6da; --gris: #5b6272; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1b2130; color: var(--papel); font: 13px/1.4 ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; }
+#escena { position: fixed; inset: 0; }
+#escena canvas { display: block; image-rendering: pixelated; touch-action: none; }
+.falla { padding: 2rem; color: var(--amarillo); }
