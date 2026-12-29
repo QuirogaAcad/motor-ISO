@@ -24,4 +24,5 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #1b2130; col
 .panel .plegar { position: absolute; top: 16px; right: 8px; padding: 0 7px; }
 .panel dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; margin: 8px 0 0; font-variant-numeric: tabular-nums; } .panel dt { color: #9298aa; } .panel dd { margin: 0; text-align: right; }
 .panel .teclas { margin: 8px 0 0; color: #9298aa; font-size: 12px; }
+.panel .codigo { display: inline-block; margin-top: 10px; color: var(--amarillo); }
 @media (max-width: 700px) { .panel { width: 210px; } }

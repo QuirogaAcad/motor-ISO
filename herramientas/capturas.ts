@@ -5,6 +5,7 @@ import { createServer } from 'vite';
 /** Saca una foto de cada mapa en `docs/capturas/`. Con un nombre, sólo de ése: `npm run capturas -- pista`. */
 const TOMAS = [
   { mapa: 'pista' },
+  { mapa: 'letrero' },
   { mapa: 'escaleras' },
   { mapa: 'siluetas' },
   { mapa: 'piletas' },
