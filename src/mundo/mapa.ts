@@ -1,0 +1,61 @@
+import { z } from 'zod';
+import { ANCHO_CHUNK, Chunk } from './chunk';
+import { MundoChunks } from './mundo-chunks';
+import type { Pack } from './pack';
+
+const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), entero = z.number().int().nonnegative(), celda = z.tuple([entero, entero]);
+/** Lado máximo de un mapa, en celdas. */
+export const LADO_MAXIMO = ANCHO_CHUNK * 4;
+
+/** Un mapa entero (`mapas/<id>.json`). La columna es x y la fila es y. */
+export const esquemaMapa = z.object({
+  id, nombre: z.string().min(1),
+  /** Qué se prueba ahí, en una línea. */
+  prueba: z.string().min(1),
+  /** Bloque de las partes bajas, el de las altas y desde qué nivel se usa. */
+  bloques: z.object({ base: id, alta: id, altaDesde: entero }).strict(),
+  /** Niveles de cada celda, de 1 a 9; `0`, donde no hay piso. Un nivel es un bloque. */
+  alturas: z.array(z.string().regex(/^[0-9]+$/)).min(1),
+  /** El nivel de su celda es la parte alta de la escalera. */
+  escaleras: z.array(z.object({ x: entero, y: entero, hacia: z.enum(['norte', 'sur', 'este', 'oeste']) }).strict()).default([]),
+  inicio: celda,
+}).strict().superRefine((mapa, contexto) => {
+  const ancho = mapa.alturas[0]!.length, fondo = mapa.alturas.length, fallar = (message: string): void => { contexto.addIssue({ code: 'custom', message }); };
+  if (ancho > LADO_MAXIMO || fondo > LADO_MAXIMO || mapa.alturas.some((fila) => fila.length !== ancho)) fallar(`Las alturas tienen que ser un rectángulo de hasta ${LADO_MAXIMO}×${LADO_MAXIMO}`);
+  const adentro = (que: string, x: number, y: number): void => { if (nivelDe(mapa, x, y) === 0) fallar(`${que} está fuera del piso (${x}, ${y})`); };
+  adentro('El inicio', ...mapa.inicio);
+  for (const { x, y } of mapa.escaleras) if (nivelDe(mapa, x, y) < 2) fallar(`La escalera de (${x}, ${y}) necesita al menos dos niveles`);
+});
+export type Mapa = z.infer<typeof esquemaMapa>;
+
+/** Nivel de una celda; 0 si está fuera del mapa o no tiene piso. */
+export const nivelDe = ({ alturas }: Pick<Mapa, 'alturas'>, x: number, y: number): number => Number(alturas[y]?.[x] ?? 0);
+
+export interface BloqueUbicado { x: number; y: number; z: number; id: number }
+export interface Escena {
+  mundo: MundoChunks;
+  bloques: BloqueUbicado[];
+}
+
+/** Arma el mundo que describe un mapa con las piezas de un pack. */
+export function crearEscena(mapa: Mapa, pack: Pack): Escena {
+  const mundo = new MundoChunks(), bloques: BloqueUbicado[] = [], fondo = mapa.alturas.length, ancho = mapa.alturas[0]!.length;
+  for (let cy = 0; cy * ANCHO_CHUNK < fondo; cy++) for (let cx = 0; cx * ANCHO_CHUNK < ancho; cx++) mundo.agregar(cx, cy, new Chunk());
+  const numero = (nombre: string): number => { const bloque = pack.bloques.find((uno) => uno.nombre === nombre); if (!bloque) throw new Error(`El pack ${pack.id} no tiene el bloque ${nombre}`); return bloque.id; };
+  const base = numero(mapa.bloques.base), alta = numero(mapa.bloques.alta);
+  const escaleras = new Map(mapa.escaleras.map(({ x, y, hacia }) => {
+    const bloque = pack.bloques.find(({ direccion }) => direccion === hacia); if (!bloque) throw new Error(`El pack ${pack.id} no tiene una escalera hacia el ${hacia}`);
+    return [`${x},${y}`, bloque.id];
+  }));
+  for (let y = 0; y < fondo; y++) for (let x = 0; x < ancho; x++) {
+    const nivel = nivelDe(mapa, x, y);
+    for (let i = 0; i < nivel; i++) {
+      const cual = (i === nivel - 1 ? escaleras.get(`${x},${y}`) : undefined) ?? (i > 0 && nivel >= mapa.bloques.altaDesde ? alta : base);
+      mundo.colocar(x, y, i * 2, cual); mundo.colocar(x, y, i * 2 + 1, cual);
+      bloques.push({ x, y, z: i * 2, id: cual });
+    }
+  }
+  return {
+    mundo, bloques,
+  };
+}

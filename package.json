@@ -12,13 +12,20 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "tipos": "tsc",
-    "pruebas": "vitest run"
+    "pruebas": "vitest run",
+    "validar": "tsx herramientas/validar.ts",
+    "capturas": "tsx herramientas/capturas.ts"
   },
   "dependencies": {
-    "pixi.js": "8.24.0"
+    "pixi.js": "8.24.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "22.20.8",
+    "@types/pngjs": "6.0.5",
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0",
+    "tsx": "4.23.16",
     "typescript": "5.9.3",
     "vite": "6.4.6",
     "vitest": "5.1.2"

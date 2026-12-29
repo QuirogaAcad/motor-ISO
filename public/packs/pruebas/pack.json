@@ -1,0 +1,14 @@
+{
+  "id": "pruebas",
+  "nombre": "Pack de pruebas",
+  "version": "1.0.0",
+  "fondo": "#1b2130",
+  "bloques": [
+    { "id": 1, "nombre": "panel", "imagen": "bloque.png" },
+    { "id": 2, "nombre": "franjas", "imagen": "bloque.png" },
+    { "id": 10, "nombre": "escalera-norte", "imagen": "escalera-norte.png", "direccion": "norte" },
+    { "id": 11, "nombre": "escalera-sur", "imagen": "escalera-sur.png", "direccion": "sur" },
+    { "id": 12, "nombre": "escalera-este", "imagen": "escalera-este.png", "direccion": "este" },
+    { "id": 13, "nombre": "escalera-oeste", "imagen": "escalera-oeste.png", "direccion": "oeste" }
+  ]
+}

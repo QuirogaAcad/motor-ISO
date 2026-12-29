@@ -5,6 +5,8 @@
   Mundos por bloques, pixel art nítido y packs de arte que se cambian sin tocar el código.
 </p>
 
+<p align="center"><img src="docs/capturas/pista.png" width="100%" alt="La pista de choques"></p>
+
 ## Empezar
 
 ```bash
@@ -18,6 +20,16 @@ Hace falta Node 22 o más nuevo.
 
 - **Vista isométrica:** celdas de 64×32 píxeles, con altura de verdad.
 - **Mundo de bloques:** se apilan, se sacan y se puede caminar por arriba o por abajo.
+- **Mapas fáciles de leer:** son archivos de texto donde cada número es la altura de una celda.
+- **Arte intercambiable:** cada pack es una carpeta. Cambiás la carpeta y cambia el juego.
+
+## Mapas de prueba
+
+Se abren con `?mapa=<id>`.
+
+| Mapa | Qué se prueba |
+| --- | --- |
+| `pista` | Un poco de todo |
 
 ## Comandos
 
@@ -26,3 +38,5 @@ Hace falta Node 22 o más nuevo.
 | `npm run dev` | Abre el banco de pruebas |
 | `npm run build` | Revisa los tipos y arma la versión para publicar |
 | `npm run pruebas` | Corre las pruebas |
+| `npm run validar` | Revisa packs y mapas |
+| `npm run capturas` | Saca las fotos de `docs/capturas/`; la primera vez pide `npx playwright install chromium` |
