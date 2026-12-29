@@ -73,7 +73,7 @@ You need Node 22 or newer. To start your own game, use the **Use this template**
 - **Swappable art**: each pack is a folder; change the folder and the whole game changes
 - **Terrain that dresses itself**: walls, edges, shadows and rounded floors
 - **Stairs, jumps, falls** and dodges that can end in a crash
-- **Silhouettes** when something hides the character
+- **Silhouettes** when something hides the character ([how it works](docs/silhouettes.md))
 - **Liquids**: deep water blocks the way and oil slows you down
 - **Click to walk**, and patrols that find their own way
 - **Day and night**, with lamps that turn on one by one

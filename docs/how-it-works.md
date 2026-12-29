@@ -33,6 +33,8 @@ Blocks are grouped in zones of 8×8 cells and, inside each zone, in strips of eq
 
 When something is in front of the player, its opaque shape is used to cut a single-color copy of the character. That is why the art cannot have half-transparent pixels.
 
+[Step by step, with code](silhouettes.md).
+
 ## Rules
 
 `pasoPersonaje` moves the game 1/60 of a second forward from an intention: where to move, whether to jump and whether to dodge. It does not matter if it came from the keyboard, a gamepad or a path. The same intentions always lead to the same place.

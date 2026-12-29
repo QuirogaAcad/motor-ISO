@@ -79,7 +79,7 @@ Hace falta Node 22 o más nuevo. Para arrancar tu propio juego, usá el botón *
 - **Píxeles nítidos:** se ven del mismo tamaño en cualquier pantalla.
 - **Escaleras, saltos y caídas:** y si caés de muy alto, duele.
 - **Esquiva:** cruza huecos y, si hay una pared, termina en golpe.
-- **Silueta:** si algo tapa al personaje, igual se ve dónde está.
+- **Silueta:** si algo tapa al personaje, igual se ve dónde está ([cómo funciona](docs/siluetas.md)).
 - **Líquidos:** el agua profunda corta el paso y el aceite te frena.
 - **Caminos:** hacés clic y el personaje llega solo. Las patrullas usan lo mismo.
 - **Controles:** teclado, ratón, mando y pantalla táctil.

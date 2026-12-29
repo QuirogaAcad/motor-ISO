@@ -33,6 +33,8 @@ Los bloques se agrupan en zonas de 8×8 celdas y, adentro de cada zona, en franj
 
 Cuando algo queda adelante de quien se maneja, su forma opaca se usa para recortar una copia del personaje de un solo color. Por eso los dibujos no pueden tener píxeles medio transparentes.
 
+[Paso a paso, con el código](siluetas.md).
+
 ## Reglas
 
 `pasoPersonaje` avanza 1/60 de segundo a partir de una intención: hacia dónde moverse, si saltar y si esquivar. No importa si vino del teclado, del mando o de una ruta. Con las mismas intenciones siempre se llega al mismo lugar.
