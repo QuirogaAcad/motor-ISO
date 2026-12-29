@@ -27,12 +27,14 @@ Hace falta Node 22 o más nuevo.
 - **Objetos:** se chocan, y se dibujan adelante o atrás según dónde estés.
 - **Movimiento parejo:** el juego va a la misma velocidad en una compu rápida y en una lenta.
 - **Píxeles nítidos:** se ven del mismo tamaño en cualquier pantalla.
+- **Escaleras, saltos y caídas:** se sube y se baja sin trabarse.
 
 ## Controles
 
 | Acción | Tecla |
 | --- | --- |
 | Moverse | WASD o flechas |
+| Saltar | Espacio |
 | Acercar y alejar | Rueda |
 
 ## Mapas de prueba
@@ -42,6 +44,7 @@ Se abren con `?mapa=<id>`.
 | Mapa | Qué se prueba |
 | --- | --- |
 | `pista` | Un poco de todo |
+| `escaleras` | Subidas hacia los cuatro lados, saltos y una caída que duele |
 
 ## Comandos
 

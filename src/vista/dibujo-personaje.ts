@@ -13,6 +13,7 @@ export const filaDe = (direccion: number): number => (direccion + 7) % FILAS;
 
 /** Qué animación y qué cuadro toca según lo que está haciendo. */
 export function elegirPose(p: Personaje, { animaciones }: FichaPersonaje, tiempo: number): { nombre: NombreAnimacion; cuadro: number } {
+  if (!p.enSuelo && animaciones.saltar) return { nombre: 'saltar', cuadro: Math.min(animaciones.saltar.cuadros - 1, p.velocidadZ > 9 ? 0 : p.velocidadZ > 3 ? 1 : p.velocidadZ > -5 ? 2 : 3) };
   const nombre = p.camina ? 'caminar' : 'quieto', { fps, cuadros } = animaciones[nombre];
   return { nombre, cuadro: Math.floor(tiempo * fps) % cuadros };
 }

@@ -1,10 +1,14 @@
 import { Graphics, Sprite, type Container } from 'pixi.js';
+import { superficieInferior } from '../mundo/superficies';
 import type { FichaPersonaje } from '../reglas/ficha';
-import type { Personaje, Terreno } from '../reglas/personaje';
+import { alturaVisible, type Personaje, type Terreno } from '../reglas/personaje';
 import { elegirPose, filaDe, type CuadrosPersonaje } from './dibujo-personaje';
 import { crearTapa, ordenEntidad } from './orden-entidades';
 import { ordenarMovil } from './orden-moviles';
-import { proyectar } from './proyeccion';
+import { CAPAS, profundidad, proyectar } from './proyeccion';
+
+/** Cuánto se acerca por cuadro la altura dibujada a la de las reglas. */
+const SUAVIDAD = 0.35;
 
 export interface Actor {
   readonly personaje: Personaje;
@@ -22,17 +26,29 @@ export function crearActor(mundo: Container, terreno: Terreno, personaje: Person
   const sprite = new Sprite(cuadros.cuadro('quieto', 0, 0)), sombra = new Graphics().ellipse(0, 0, 15, 7).fill({ color: 0x14161c, alpha: 0.4 });
   mundo.addChild(sombra, sprite);
   const antes = { x: personaje.x, y: personaje.y, z: personaje.z }, visto = { ...antes }, punto = { x: 0, y: 0 };
+  let suave = personaje.z;
   return {
     personaje, visto,
     recordar() { antes.x = personaje.x; antes.y = personaje.y; antes.z = personaje.z; },
     dibujar(tiempo, mezcla) {
       visto.x = antes.x + (personaje.x - antes.x) * mezcla; visto.y = antes.y + (personaje.y - antes.y) * mezcla;
+      const altura = personaje.enSuelo ? alturaVisible(terreno, { x: visto.x, y: visto.y, z: personaje.z, enSuelo: true }) : antes.z + (personaje.z - antes.z) * mezcla;
+      suave = personaje.enSuelo ? suave + (altura - suave) * SUAVIDAD : altura;
+      if (Math.abs(suave - altura) < 0.02) suave = altura;
+      visto.z = suave;
       proyectar(visto.x, visto.y, visto.z, punto);
       const { nombre, cuadro } = elegirPose(personaje, ficha, tiempo), fila = filaDe(personaje.direccion), ancla = cuadros.ancla(nombre);
       sprite.texture = cuadros.cuadro(nombre, fila, cuadro);
       sprite.position.set(Math.round(punto.x) - ancla.x, Math.round(punto.y) - ancla.y);
       sprite.zIndex = ordenEntidad(visto.x, visto.y, personaje.z, crearTapa(terreno.chunk, terreno.tipos, personaje.z));
-      sombra.position.set(Math.round(punto.x), Math.round(punto.y)); sombra.zIndex = sprite.zIndex - 0.001;
+      const cx = Math.round(visto.x), cy = Math.round(visto.y), piso = personaje.enSuelo ? visto.z : superficieInferior(terreno.chunk, terreno.tipos, cx, cy, Math.floor(personaje.z + 0.01), terreno.props);
+      sombra.visible = piso !== undefined;
+      if (piso !== undefined) {
+        proyectar(visto.x, visto.y, piso, punto); sombra.position.set(Math.round(punto.x), Math.round(punto.y));
+        sombra.zIndex = personaje.enSuelo ? sprite.zIndex - 0.001 : profundidad(cx, cy, piso, CAPAS.sombra);
+        // Más arriba, más chica.
+        sombra.scale.set(Math.max(0.5, 1 - (visto.z - piso) * 0.08));
+      }
       ordenarMovil(mundo, sombra); ordenarMovil(mundo, sprite);
     },
   };

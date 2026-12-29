@@ -5,6 +5,7 @@ import { createServer } from 'vite';
 /** Saca una foto de cada mapa en `docs/capturas/`. Con un nombre, sólo de ése: `npm run capturas -- pista`. */
 const TOMAS = [
   { mapa: 'pista' },
+  { mapa: 'escaleras' },
 ];
 const pedida = process.argv[2], servidor = await createServer({ logLevel: 'error', server: { port: 0, host: '127.0.0.1' } });
 await servidor.listen(); await mkdir('docs/capturas', { recursive: true });
