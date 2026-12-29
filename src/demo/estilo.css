@@ -11,3 +11,17 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #1b2130; col
 .tactil-perilla { position: absolute; left: 36px; top: 36px; width: 50px; height: 50px; border-radius: 50%; background: var(--amarillo); }
 .tactil-boton { width: 68px; height: 68px; color: var(--amarillo); font: inherit; font-size: 24px; }
 .tactil-saltar { right: 24px; bottom: 84px; } .tactil-esquivar { right: 104px; bottom: 24px; }
+.panel { position: absolute; top: 12px; left: 12px; width: 250px; max-height: calc(100% - 24px); overflow: auto; background: #16181fee; border: 2px solid var(--amarillo); }
+.panel h1 { margin: 0; padding: 14px 10px 6px; font-size: 14px; letter-spacing: 0.04em; border-top: 8px solid; border-image: repeating-linear-gradient(135deg, var(--amarillo) 0 10px, var(--tinta) 10px 20px) 8; }
+.panel section { padding: 6px 10px 10px; }
+.panel[data-cerrado] section { display: none; }
+.panel button, .panel select { font: inherit; color: var(--papel); background: #262b39; border: 1px solid var(--gris); padding: 5px 8px; cursor: pointer; }
+.panel button:focus-visible, .panel select:focus-visible, .panel input:focus-visible { outline: 2px solid var(--amarillo); outline-offset: 1px; }
+.panel select { width: 100%; }
+.panel .prueba { margin: 8px 0; color: #b9bccb; }
+.panel label { display: flex; align-items: center; gap: 8px; margin: 5px 0; cursor: pointer; }
+.panel input { accent-color: var(--amarillo); } .panel input[type='range'] { flex: 1; min-width: 0; }
+.panel .plegar { position: absolute; top: 16px; right: 8px; padding: 0 7px; }
+.panel dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; margin: 8px 0 0; font-variant-numeric: tabular-nums; } .panel dt { color: #9298aa; } .panel dd { margin: 0; text-align: right; }
+.panel .teclas { margin: 8px 0 0; color: #9298aa; font-size: 12px; }
+@media (max-width: 700px) { .panel { width: 210px; } }

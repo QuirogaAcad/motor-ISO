@@ -1,6 +1,7 @@
 import { esquemaMapa } from '../mundo/mapa';
 import { cargarPack } from '../vista/cargar-pack';
 import { abrirEscena, type EscenaViva } from '../vista/escena';
+import { crearPanel } from './panel';
 
 const archivos = import.meta.glob<unknown>('../../mapas/*.json', { eager: true, import: 'default' });
 const mapas = Object.values(archivos).map((datos) => esquemaMapa.parse(datos)).sort((a, b) => a.nombre.localeCompare(b.nombre));
@@ -20,6 +21,7 @@ async function iniciar(destino: HTMLElement): Promise<void> {
   };
   const inicial = parametros.get('mapa') ?? 'pista';
   await abrir(inicial);
+  if (!parametros.has('sin-panel')) crearPanel(destino, mapas, inicial, abrir);
 }
 
 const destino = document.querySelector<HTMLElement>('#escena')!;

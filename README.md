@@ -46,10 +46,11 @@ Hace falta Node 22 o más nuevo.
 | Esquivar | Shift o K | B, X, LB o RB | » |
 | Ir hasta un lugar | Clic | | |
 | Acercar y alejar | Rueda | | |
+| Panel de pruebas | F3 | | |
 
 ## Mapas de prueba
 
-Se abren con `?mapa=<id>`.
+Se eligen desde el panel o con `?mapa=<id>`.
 
 | Mapa | Qué se prueba |
 | --- | --- |
