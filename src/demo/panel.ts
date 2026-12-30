@@ -1,8 +1,9 @@
+import { mandoEnchufado } from '../entrada/mando';
 import type { Mapa } from '../mundo/mapa';
 import { presentar, textosDe } from './textos';
 
 const elemento = <T extends keyof HTMLElementTagNameMap>(tipo: T, clase = '', texto = ''): HTMLElementTagNameMap[T] => { const uno = document.createElement(tipo); if (clase) uno.className = clase; uno.textContent = texto; return uno; };
-const DATOS = ['cuadros', 'reglas', 'vista', 'dibujos', 'zonas', 'video', 'luces', 'lugar', 'golpes'] as const;
+const DATOS = ['cuadros', 'reglas', 'vista', 'dibujos', 'zonas', 'video', 'luces', 'lugar', 'golpes', 'mando'] as const;
 
 /** El tablero del banco: elige el mapa, prende y apaga cosas y muestra las medidas. */
 export function crearPanel(destino: HTMLElement, mapas: readonly Mapa[], inicial: string, idioma: 'es' | 'en', abrir: (id: string) => Promise<void>): void {
@@ -50,6 +51,7 @@ export function crearPanel(destino: HTMLElement, mapas: readonly Mapa[], inicial
     poner('reglas', `${medidas.reglasMs.toFixed(2)} ms`); poner('vista', `${medidas.vistaMs.toFixed(2)} ms`); poner('dibujos', String(medidas.dibujos));
     poner('zonas', medidas.zonas); poner('video', `${medidas.megas.toFixed(1)} MB`); poner('luces', String(medidas.luces));
     poner('lugar', `${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)}`); poner('golpes', String(p.golpes));
+    poner('mando', mandoEnchufado() ? textos.conectado : textos.desconectado);
     const { hora: cuando } = window.motor; hora.value = String(cuando); reloj.textContent = `${String(Math.floor(cuando)).padStart(2, '0')}:${String(Math.floor(cuando % 1 * 60)).padStart(2, '0')}`;
   }, 400);
 }
