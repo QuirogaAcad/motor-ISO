@@ -1,6 +1,7 @@
 import { Application, Container, Graphics, Sprite } from 'pixi.js';
 import { crearRelojFijo, type RelojFijo } from '../entrada/reloj';
 import { crearEntrada } from '../entrada/entrada';
+import type { Teclas } from '../entrada/teclado';
 import { crearEscena, nivelDe, type Mapa } from '../mundo/mapa';
 import { tiposDe } from '../mundo/pack';
 import { buscarCamino, type Transicion } from '../mundo/rutas';
@@ -46,7 +47,7 @@ export interface EscenaViva {
 }
 
 /** Abre un mapa: lo arma, lo dibuja y lo deja andando hasta que se lo destruye. */
-export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCargado): Promise<EscenaViva> {
+export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCargado, teclas?: Teclas): Promise<EscenaViva> {
   const { pack, textura } = arte, escena = crearEscena(mapa, pack), aplicacion = new Application(), fondo = Number.parseInt(pack.fondo.slice(1), 16);
   await aplicacion.init({ background: pack.fondo, antialias: false, roundPixels: true, resolution: 1, preference: 'webgl' });
   aplicacion.ticker.remove(aplicacion.render, aplicacion);
@@ -88,7 +89,7 @@ export async function abrirEscena(destino: HTMLElement, mapa: Mapa, arte: PackCa
     , escena.espeso
   );
   const actores = [jugador], intencion = crearIntencion();
-  const entrada = crearEntrada(destino);
+  const entrada = crearEntrada(destino, teclas);
   const camara = crearCamara();
   const caminar = (desde: Actor, hasta: { x: number; y: number; z: number }): Caminata | null => {
     const { personaje: p } = desde, pasos: Transicion[] | null = p.enSuelo ? buscarCamino(reglas.chunk, reglas.tipos, { x: Math.round(p.x), y: Math.round(p.y), z: p.z }, hasta, { salto: 0 }, reglas.props) : null;

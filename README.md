@@ -126,6 +126,8 @@ const escena = await abrirEscena(document.querySelector('#escena')!, mapa, arte)
 escena.hora = 21;
 ```
 
+To choose different keyboard controls, pass a fourth argument to `abrirEscena`, for example `{ saltar: ['KeyJ'] }`. Each action uses an array of `KeyboardEvent.code` values (`izquierda`, `derecha`, `arriba`, `abajo`, `saltar` and `esquivar`). Omitted actions keep their default keys; an empty array disables that keyboard action.
+
 ## Art packs
 
 <p align="center"><img src="docs/capturas/pack.png" width="100%" alt="The pieces of the test pack: dummy, props, floors, walls and stairs"></p>

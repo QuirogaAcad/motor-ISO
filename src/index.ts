@@ -6,4 +6,5 @@ export { CONTROL, type Control } from './reglas/control';
 export { crearIntencion, crearPersonaje, golpear, pasoPersonaje, type Intencion, type Personaje } from './reglas/personaje';
 export { cargarPack, type PackCargado } from './vista/cargar-pack';
 export { abrirEscena, type EscenaViva } from './vista/escena';
+export type { Teclas } from './entrada/teclado';
 export { proyectar, desproyectar, profundidad } from './vista/proyeccion';
