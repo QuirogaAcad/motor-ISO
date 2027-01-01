@@ -133,6 +133,8 @@ const escena = await abrirEscena(document.querySelector('#escena')!, mapa, arte)
 escena.hora = 21;
 ```
 
+Para elegir otras teclas, pasá un cuarto argumento a `abrirEscena`, por ejemplo `{ saltar: ['KeyJ'] }`. Cada acción usa una lista de valores de `KeyboardEvent.code` (`izquierda`, `derecha`, `arriba`, `abajo`, `saltar` y `esquivar`). Las acciones que no pasás conservan sus teclas; una lista vacía desactiva esa acción del teclado.
+
 ## Packs de arte
 
 <p align="center"><img src="docs/capturas/pack.png" width="100%" alt="Las piezas del pack de pruebas: dummy, objetos, pisos, paredes y escaleras"></p>
